@@ -106,6 +106,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #ff
 .t-skill .tag{font-family:"Comic Sans MS","Comic Neue",cursive;color:#10202a}
 .t-skill .keys kbd{background:rgba(255,255,255,.55);color:#10202a}
 .t-skill .play{transform:rotate(-1.5deg)}
+.t-dot{--bg:linear-gradient(180deg,#2a2d33 0%,#1c1e22 100%);--ink2:#eef0f2;--dim2:#a9afb8;--acc:#f7c92a;--accink:#231a00;--frame:rgba(255,255,255,.22);--tfont:"Silkscreen",monospace;--tsize:34px;--tcase:uppercase}
+.t-dot .title{color:#fff;text-shadow:3px 3px 0 #eb4034,6px 6px 0 #3f8f3f}
+.t-dot .play.off{opacity:.75;cursor:default;pointer-events:none}
 .t-act{--bg:radial-gradient(circle at 50% 0,rgba(57,255,160,.18),transparent 55%),#0b0d18;--ink2:#ecedf6;--dim2:#a5abc6;--acc:#5bf0a5;--accink:#062014;--frame:rgba(91,240,165,.35);--tfont:"Bungee",sans-serif;--tsize:34px}
 .t-act .title{color:#fff}
 .t-act .title b{color:#5bf0a5;font-weight:400;text-shadow:0 0 16px rgba(91,240,165,.55)}
@@ -119,8 +122,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #ff
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div class="wrap"><header class="top"><span class="eyebrow">Free browser games · keyboard and mouse</span>
 <h1 class="marquee">Game Shelf</h1>
-<p class="lede">6 games, free to play right here, plus one music video. Pick one.</p>
-<nav class="jump"><a href="#boss-arcade">Boss Arcade</a><a href="#rust-on-the-porch">Rust on the Porch</a><a href="#strange-company">Strange Company</a><a href="#tower-of-babble">Tower of Babble</a><a href="#farmer-tank">Farmer Tank</a><a href="#swapshot">Swapshot</a><a href="#skill-issue">Skill Issue</a></nav></header><main class="shelf"><article class="cart t-boss wide" id="boss-arcade">
+<p class="lede">7 games, free to play right here, plus one music video. Pick one.</p>
+<nav class="jump"><a href="#boss-arcade">Boss Arcade</a><a href="#rust-on-the-porch">Rust on the Porch</a><a href="#strange-company">Strange Company</a><a href="#tower-of-babble">Tower of Babble</a><a href="#farmer-tank">Farmer Tank</a><a href="#swapshot">Swapshot</a><a href="#skill-issue">Skill Issue</a><a href="#dot-city">Dot City</a></nav></header><main class="shelf"><article class="cart t-boss wide" id="boss-arcade">
 <a class="screen" href="boss-arcade/" aria-label="Play Boss Arcade"><img src="shots/boss-arcade.jpg" alt="Boss Arcade title screen" loading="lazy"><span class="genre">Bullet-hell boss rush</span></a>
 <div class="body">
 <h2 class="title">Boss Arcade</h2>
@@ -182,4 +185,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #ff
 <ul class="keys"><li><kbd>← → / A D</kbd>move, on ice</li><li><kbd>Space</kbd>jump: tap high, hold low</li></ul>
 <p class="note">Input delay, fake floors, sneezes and a goal that runs away. Every level is still beatable.</p>
 <div class="actions"><a class="play" href="skill-issue/">Play ▸</a>
+</div></div></article>
+<article class="cart t-dot" id="dot-city">
+<a class="screen" href="https://bestandgreatestusername.github.io/dot-city/" aria-label="Play Dot City"><img src="shots/dot-city.jpg" alt="Dot City title screen" loading="lazy"><span class="genre">City-building strategy</span></a>
+<div class="body">
+<h2 class="title">Dot City</h2>
+<p class="tag">A city that builds itself. You decide what each square becomes, and race rival colonies to the last tower.</p>
+<ul class="keys"><li><kbd>Drag</kbd>move the map</li><li><kbd>Wheel</kbd>zoom</li><li><kbd>Z X C V</kbd>build tabs</li><li><kbd>Space</kbd>pause</li><li><kbd>1 2 3</kbd>speed</li><li><kbd>M</kbd>menu</li></ul>
+<p class="note">Six modes, including Conquest, Last Stand, Gold Rush and Apocalypse. Nine kinds of map and five difficulties, up to Nightmare.</p>
+<div class="actions"><a class="play" href="https://bestandgreatestusername.github.io/dot-city/">Play ▸</a>
 </div></div></article></main><footer><p>Everything is drawn and synthesized in code. Scores and saves stay in your own browser.</p></footer></div></body></html>
