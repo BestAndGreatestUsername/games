@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Game Shelf</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Press+Start+2P&family=Pixelify+Sans:wght@500;700&family=UnifrakturCook:wght@700&family=Bungee&family=Cormorant+Garamond:ital,wght@1,600&family=Lilita+One&family=Rye&family=VT323&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Game Shelf</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Press+Start+2P&family=Luckiest+Guy&family=Pixelify+Sans:wght@500;700&family=UnifrakturCook:wght@700&family=Bungee&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Cormorant+Garamond:ital,wght@1,600&family=Lilita+One&family=Rye&family=VT323&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"><style>
 :root{
   --room:#0c0b10; --room2:#15131c; --ink:#f1eef7; --dim:#a39fb3; --line:rgba(255,255,255,.1);
   --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
@@ -106,12 +106,28 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #ff
 .t-skill .tag{font-family:"Comic Sans MS","Comic Neue",cursive;color:#10202a}
 .t-skill .keys kbd{background:rgba(255,255,255,.55);color:#10202a}
 .t-skill .play{transform:rotate(-1.5deg)}
+.t-recess{--bg:radial-gradient(120% 90% at 30% 0%,#4a3b2f 0%,#2b221c 55%,#1c1612 100%);--ink2:#f6ead3;--dim2:#c9b79a;--acc:#ff7a2a;--accink:#120e0b;--frame:rgba(255,255,255,.2);--tfont:"Luckiest Guy",Impact,sans-serif;--tsize:40px;--tcase:uppercase}
+.t-recess .title{color:#f6ead3;letter-spacing:.03em;text-shadow:3px 3px 0 #120e0b,-2px 0 0 #120e0b,0 -2px 0 #120e0b}
+.t-recess .title b{color:#ff7a2a;font-weight:400}
+.t-recess .keys kbd{background:#f6ead3;color:#120e0b}
 .t-dot{--bg:linear-gradient(180deg,#2a2d33 0%,#1c1e22 100%);--ink2:#eef0f2;--dim2:#a9afb8;--acc:#f7c92a;--accink:#231a00;--frame:rgba(255,255,255,.22);--tfont:"Silkscreen",monospace;--tsize:34px;--tcase:uppercase}
 .t-dot .title{color:#fff;text-shadow:3px 3px 0 #eb4034,6px 6px 0 #3f8f3f}
 .t-dot .play.off{opacity:.75;cursor:default;pointer-events:none}
 .t-act{--bg:radial-gradient(circle at 50% 0,rgba(57,255,160,.18),transparent 55%),#0b0d18;--ink2:#ecedf6;--dim2:#a5abc6;--acc:#5bf0a5;--accink:#062014;--frame:rgba(91,240,165,.35);--tfont:"Bungee",sans-serif;--tsize:34px}
 .t-act .title{color:#fff}
 .t-act .title b{color:#5bf0a5;font-weight:400;text-shadow:0 0 16px rgba(91,240,165,.55)}
+.t-omo{--bg:radial-gradient(circle at 18% 0,rgba(232,135,92,.24),transparent 58%),radial-gradient(circle at 100% 100%,rgba(25,195,125,.08),transparent 45%),#16110d;--ink2:#f6ece4;--dim2:#c9b6a7;--acc:#e8875c;--accink:#2a1206;--frame:rgba(232,135,92,.38);--tfont:"Fraunces",Georgia,serif;--tsize:42px}
+.t-omo::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 5px)}
+.t-omo .title{color:#f6ece4;font-weight:800;letter-spacing:.005em;text-shadow:0 4px 0 #413832;animation:omoglitch 4.6s steps(1) infinite}
+.t-omo .title b{color:#e8875c;font-weight:800}
+@keyframes omoglitch{0%,93%,100%{text-shadow:0 4px 0 #413832;transform:none}94%{text-shadow:-3px 0 0 #19c37d,3px 0 0 #e8875c;transform:translateX(2px)}96%{text-shadow:3px 0 0 #19c37d,-2px 0 0 #e8875c;transform:translateX(-2px)}}
+.t-omo .screen::after{content:"🚨 GPT-ism detected";position:absolute;right:12px;bottom:12px;font:700 10.5px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;padding:6px 9px;border-radius:7px;background:#19c37d;color:#04261a;box-shadow:0 0 18px rgba(25,195,125,.55);animation:omoblink 2.2s ease-in-out infinite}
+@keyframes omoblink{50%{opacity:.35}}
+.t-omo .tag{color:#f6ece4;font-size:15.5px}
+.t-omo .tag::after{content:"Certainly!";margin-left:8px;font:600 12px/1 var(--mono);color:#19c37d;text-decoration:line-through;text-decoration-color:#e8875c;text-decoration-thickness:2px;opacity:.85}
+.t-omo .keys kbd{background:rgba(232,135,92,.12);border-color:rgba(232,135,92,.45);color:#f6ece4}
+.t-omo .play{box-shadow:0 5px 0 #7a3a1c}
+.t-omo .play:active{box-shadow:0 2px 0 #7a3a1c}
 .t-rust{--bg:linear-gradient(160deg,#1a0f08,#070504 70%);--ink2:#f4ece4;--dim2:#c9b4a2;--acc:#e06a1f;--accink:#1a0a02;--frame:rgba(224,106,31,.4);--tfont:"Rye",serif;--tsize:40px}
 .t-rust{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr)}
 .t-rust .screen{aspect-ratio:1/1;border-bottom:0;border-right:1px solid var(--frame)}
@@ -122,8 +138,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #ff
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div class="wrap"><header class="top"><span class="eyebrow">Free browser games · keyboard and mouse</span>
 <h1 class="marquee">Game Shelf</h1>
-<p class="lede">7 games, free to play right here, plus one music video. Pick one.</p>
-<nav class="jump"><a href="#boss-arcade">Boss Arcade</a><a href="#rust-on-the-porch">Rust on the Porch</a><a href="#strange-company">Strange Company</a><a href="#tower-of-babble">Tower of Babble</a><a href="#farmer-tank">Farmer Tank</a><a href="#swapshot">Swapshot</a><a href="#skill-issue">Skill Issue</a><a href="#dot-city">Dot City</a></nav></header><main class="shelf"><article class="cart t-boss wide" id="boss-arcade">
+<p class="lede">8 games, free to play right here, plus one music video. Pick one.</p>
+<nav class="jump"><a href="#boss-arcade">Boss Arcade</a><a href="#rust-on-the-porch">Rust on the Porch</a><a href="#strange-company">Strange Company</a><a href="#tower-of-babble">Tower of Babble</a><a href="#farmer-tank">Farmer Tank</a><a href="#swapshot">Swapshot</a><a href="#skill-issue">Skill Issue</a><a href="#recess-rumble">Recess Rumble</a><a href="#dot-city">Dot City</a></nav></header><main class="shelf"><article class="cart t-boss wide" id="boss-arcade">
 <a class="screen" href="boss-arcade/" aria-label="Play Boss Arcade"><img src="shots/boss-arcade.jpg" alt="Boss Arcade title screen" loading="lazy"><span class="genre">Bullet-hell boss rush</span></a>
 <div class="body">
 <h2 class="title">Boss Arcade</h2>
@@ -185,6 +201,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #ff
 <ul class="keys"><li><kbd>← → / A D</kbd>move, on ice</li><li><kbd>Space</kbd>jump: tap high, hold low</li></ul>
 <p class="note">Input delay, fake floors, sneezes and a goal that runs away. Every level is still beatable.</p>
 <div class="actions"><a class="play" href="skill-issue/">Play ▸</a>
+</div></div></article>
+<article class="cart t-recess wide" id="recess-rumble">
+<a class="screen" href="recess-rumble/" aria-label="Play Recess Rumble"><img src="shots/recess-rumble.jpg" alt="Recess Rumble title screen" loading="lazy"><span class="genre">Playground party game</span></a>
+<div class="body">
+<h2 class="title">RECESS <b>RUMBLE</b></h2>
+<p class="tag">Four playground classics starring your six hand-drawn kids. One hit and you&#x27;re out.</p>
+<ul class="keys"><li><kbd>WASD</kbd>move</li><li><kbd>Shift</kbd>sprint</li><li><kbd>Space</kbd>dash</li><li><kbd>Click</kbd>throw every ball</li><li><kbd>Right click</kbd>throw one</li></ul>
+<p class="note">Fireball, Zombie Tag, British Bulldog and Gauntlet, in the gym, on the field or through the whole school. Bots have personalities and secret squads. Endless mode brings a boss every third wave.</p>
+<div class="actions"><a class="play" href="recess-rumble/">Play ▸</a>
 </div></div></article>
 <article class="cart t-dot" id="dot-city">
 <a class="screen" href="https://bestandgreatestusername.github.io/dot-city/" aria-label="Play Dot City"><img src="shots/dot-city.jpg" alt="Dot City title screen" loading="lazy"><span class="genre">City-building strategy</span></a>
