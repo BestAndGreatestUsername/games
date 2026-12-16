@@ -165,7 +165,7 @@ const KS=2.3;
 const SAME=(a)=>({fire:a.fire,tag:a.tag,dog:a.dog||a.tag});
 const CHS=[
  {id:'briance',name:'Briance',st:{spd:1,dash:1,pow:1,acc:.88,reg:1.15,sc:1,cap:99},perk:'catch',lean:['chicken','vulture','sniper'],
-  ab:SAME({fire:['Safe Hands','Plucks low flying balls right out of the air. Catch a live throw and the thrower is OUT.'],tag:['Slippery','Dashing only costs half her stamina, so she can chain jukes back to back.']})},
+  ab:SAME({fire:['Safe Hands','Plucks low flying balls right out of the air. Catch a live throw and the thrower is OUT.'],tag:['Slippery','Dashing only costs half his stamina, so he can chain jukes back to back.']})},
  {id:'sam',name:'Speedster Sam',st:{spd:1.24,dash:1.05,pow:.8,acc:.78,reg:1.45,sc:.6,cap:99},perk:'speed',lean:['hothead','trickster'],
   ab:SAME({fire:['Zoomies','Fastest kid in school. Sprinting is 40% cheaper and his stamina refills fastest. Noodle arm.'],tag:['Zoomies','Fastest kid in school. Sprinting is 40% cheaper and his stamina refills fastest.']})},
  {id:'calvin',name:'Curveball Calvin',st:{spd:1.02,dash:1,pow:.98,acc:.86,reg:1,sc:1,cap:99},perk:'curve',lean:['trickster','vulture'],
@@ -177,7 +177,7 @@ const CHS=[
  {id:'sally',name:'Suicide Sally',st:{spd:1.07,dash:1.4,pow:1.1,acc:.74,reg:.85,sc:1,cap:99},perk:'dive',lean:['hothead','grudge'],
   ab:{fire:['Kamikaze Dive','A huge diving dash. Throws within half a second of a dive are rocket powered.'],tag:['Kamikaze Dive','Untouchable mid-dive. As a zombie her dive tags anyone it passes.'],dog:['Kamikaze Dive','Untouchable mid-dive. As a bulldog her dive catches anyone it passes.']}},
 ];
-const GAB={briance:['Safe Hands','As a runner she plucks low fireballs out of the air instead of getting hit. As a thrower, solid all-rounder.'],sam:['Zoomies','Fastest runner across, cheapest sprint. As a thrower he zips up and down the sideline.'],calvin:['Curveball','Throws bend around runners who think they dodged. As a runner, his dash steers mid-air.'],isaac:['Laser Arm','Straight, brutal throws with an aim laser. The scariest kid on the sideline.'],billy:['Bulldozer','As a thrower he hurls two balls at once. As a runner, he flattens anyone who gets in his way.'],sally:['Kamikaze Dive','Untouchable mid-dive, so time it through the crossfire. Throws right after a dive are rocket powered.']};for(const c of CHS)c.ab.gaunt=GAB[c.id];
+const GAB={briance:['Safe Hands','As a runner he plucks low fireballs out of the air instead of getting hit. As a thrower, solid all-rounder.'],sam:['Zoomies','Fastest runner across, cheapest sprint. As a thrower he zips up and down the sideline.'],calvin:['Curveball','Throws bend around runners who think they dodged. As a runner, his dash steers mid-air.'],isaac:['Laser Arm','Straight, brutal throws with an aim laser. The scariest kid on the sideline.'],billy:['Bulldozer','As a thrower he hurls two balls at once. As a runner, he flattens anyone who gets in his way.'],sally:['Kamikaze Dive','Untouchable mid-dive, so time it through the crossfire. Throws right after a dive are rocket powered.']};for(const c of CHS)c.ab.gaunt=GAB[c.id];
 const CHI=Object.fromEntries(CHS.map(c=>[c.id,c]));
 const BAL={spd:1,dash:1,pow:1,acc:.86,reg:1,sc:1,cap:99};
 const PERS={
