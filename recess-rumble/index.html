@@ -427,7 +427,7 @@ let G=null,paused=false;const keys={};const mouse={x:0,y:0};
 const cfg={g:'fire',m:'gym',c:0,bal:false,n:16,mode:'classic',diff:'normal',pow:true,mus:true};const DM={easy:.68,normal:1,hard:1.22};
 const BASE_SPD=255,BASE_DASH=770,GRAV=1400,BR=9.5;let UID=0;
 // per-mode stat multipliers from bot balance sims
-const TUNE={"fire":{"sally":{"pow":0.86,"spd":0.95},"briance":{"spd":0.9,"pow":0.9,"acc":0.95},"isaac":{"spd":1.16,"reg":1.1},"calvin":{"spd":1.03,"pow":1.06},"billy":{"spd":1.12,"pow":1.08},"sam":{"spd":1.03}},"dodge":{"sally":{"spd":1.1,"pow":1.05},"isaac":{"spd":0.97}},"tag":{"sam":{"spd":0.83},"sally":{"spd":0.96},"isaac":{"spd":1.16},"briance":{"spd":1.12},"billy":{"spd":0.94}},"dog":{"billy":{"spd":0.92},"sam":{"spd":0.93},"isaac":{"spd":1.25},"sally":{"spd":1.15},"briance":{"spd":0.95},"calvin":{"spd":0.95}},"gaunt":{"briance":{"spd":0.8},"sam":{"spd":0.82},"billy":{"spd":0.95},"calvin":{"spd":1.06},"isaac":{"spd":1.3,"reg":1.15},"sally":{"spd":1.2}}};
+const TUNE={"fire":{"sally":{"pow":0.86,"spd":0.95},"briance":{"spd":0.92,"pow":0.95},"isaac":{"spd":1.2,"reg":1.15},"calvin":{"pow":0.94},"billy":{"spd":1.12,"pow":1.08},"sam":{"spd":1.03}},"dodge":{"sally":{"spd":1.1,"pow":1.05},"isaac":{"spd":0.97}},"tag":{"sam":{"spd":0.83},"sally":{"spd":0.96},"isaac":{"spd":1.16},"briance":{"spd":1.12},"billy":{"spd":0.94}},"dog":{"billy":{"spd":0.92},"sam":{"spd":0.93},"isaac":{"spd":1.25},"sally":{"spd":1.15},"briance":{"spd":0.95},"calvin":{"spd":0.95}},"gaunt":{"briance":{"spd":0.8},"sam":{"spd":0.82},"billy":{"spd":0.95},"calvin":{"spd":1.06},"isaac":{"spd":1.3,"reg":1.15},"sally":{"spd":1.2}}};
 function tunedSt(c,bal){if(bal||!G)return bal?BAL:c.st;const t=(TUNE[G.dodge?'dodge':G.mode]||{})[c.id];if(!t)return c.st;const o={...c.st};for(const f in t)o[f]=c.st[f]*t[f];return o}
 function mkKid(c,isP,bal,name){return{id:UID++,c,p:isP,st:tunedSt(c,bal),perk:bal?'':c.perk,mass:bal?1:(c.mass||1),r:bal?23:c.rad,x:0,y:0,vx:0,vy:0,a:0,face:null,dashT:0,dashCD:0,lastDash:-9,stun:0,walk:0,trail:[],alive:true,role:'',balls:[],throwCD:0,hold:0,
   skill:rand(.5,.9),think:rand(0,.3),mem:{},name,flash:0,bench:null,step:0,sta:1,staT:0,sprint:false,tired:false,pers:'',team:0,say:null,sayCD:rand(2,6),nem:null,kills:0,hp:1,maxhp:1,inv:0,boss:null,lastThrow:-9,wait:false,sx:0,fx:{},sc:{hits:0,catches:0,blocks:0,close:0,tags:0}}}
@@ -472,7 +472,7 @@ function midSpot(i){const M=G.map,P=M.P;for(let t=0;t<40;t++){const x=P.x+P.w/2+
 function mkBall(x,y){return{x,y,z:0,vx:0,vy:0,vz:0,held:null,owner:null,danger:false,spin:rand(0,6),bounces:0,curve:0,curveLeft:0,emit:0,near:null,boss:false}}
 
 /* ===== endless ===== */
-function startEndless(){const me=G.me;me.hp=me.maxhp=3;const M=G.map,P=M.P;G.endless={w:0,state:'rest',t:1.2,kills:0,best:0};try{G.endless.best=+localStorage.getItem('rr-best-'+G.mode)||0}catch(e){}
+function startEndless(){const me=G.me;me.hp=me.maxhp=5;const M=G.map,P=M.P;G.endless={w:0,state:'rest',t:1.2,kills:0,best:0};try{G.endless.best=+localStorage.getItem('rr-best-'+G.mode)||0}catch(e){}
   if(G.dodge){me.team=101;const s=halfSpot(-1,32);me.x=s[0];me.y=s[1];for(let i=0;i<3;i++){const b=halfSpot(-1,14);G.balls.push(mkBall(b[0],b[1]))}}
   else if(G.mode==='fire'){const s=M.nav?spotFree(32):[P.x+P.w/2,P.y+P.h/2];me.x=s[0];me.y=s[1];for(let i=0;i<3;i++){const b=spotFree(14);G.balls.push(mkBall(b[0],b[1]))}}
   else if(G.mode==='tag'){const s=spotFree(30);me.x=s[0];me.y=s[1];me.role='h'}
@@ -480,7 +480,7 @@ function startEndless(){const me=G.me;me.hp=me.maxhp=3;const M=G.map,P=M.P;G.end
   G.banner={t:'Endless',s:'3 hearts. Bosses every 3rd wave.',life:2.2}}
 function squadFor(w){const E=G.endless;if(!E.sbag||!E.sbag.length){E.sbag=SQUADS.slice().sort(()=>Math.random()-.5);if(E.slast&&E.sbag[0]===E.slast)E.sbag.push(E.sbag.shift())}const q=E.sbag.shift();E.slast=q;return q}
 function spawnFar(minD){const me=G.me;for(let t=0;t<50;t++){const s=spotFree(30);if(hyp(s[0]-me.x,s[1]-me.y)>minD)return s}return spotFree(30)}
-function nextWave(){const E=G.endless,me=G.me;if(E.w>0&&E.w%3===0&&me.alive&&me.hp<3){me.hp++;pop(me.x,me.y-50,'+1 HEART','#ff7a9a',1.2)}E.w++;const w=E.w,bossW=w%3===0,sq=squadFor(w);
+function nextWave(){const E=G.endless,me=G.me;E.w++;const w=E.w,bossW=w%3===0,sq=squadFor(w);
   G.kids=G.kids.filter(k=>k===me||(G.mode==='fire'&&false));G.outs=[];FCACHE.clear();
   const skill=clamp(.28+w*.045,.28,.9);let n=G.mode==='fire'?Math.min(18,1+Math.ceil(w*.85)):G.mode==='tag'?Math.min(14,Math.ceil(w*.75)):G.mode==='gaunt'?Math.min(10,1+Math.ceil(w*.5)):Math.min(12,Math.ceil(w*.7));if(bossW)n=Math.max(1,Math.floor(n*.5));
   const ids=sq[0]||CHS.map(c=>c.id);const made=[];
@@ -576,9 +576,9 @@ function throwBalls(k,tx,ty,all){if(!k.balls.length||k.throwCD>0||k.stun>0)retur
   const n=all?k.balls.length:1;const u=Math.min(.5,k.sta),force=.55+.45*(u/.5);useSta(k,u);
   const D=clamp(hyp(tx-k.x,ty-k.y),140,1000);let sp=throwSpeed(k,n,force);
   let err=0;if(!k.p)err=rand(-1,1)*((1-k.st.acc)*.55+(G.mode==='gaunt'?.07:0)+(G.demo?0:cfg.diff==='easy'?.08:0))*(1.25-k.skill*.6);
-  const plan=planThrow(k,n,tx,ty);const used=new Set(plan.map(p=>p.b));k.balls=k.balls.filter(b=>!used.has(b));const cid=n>1&&k.perk==='shove'?++G.seq:0,gid=n>1?++G.seq:0;
+  let plan;if(k.perk==='curve'&&!all&&k.balls.length>1){const full=planThrow(k,k.balls.length,tx,ty);plan=[(k.mem.cs||1)>0?full[0]:full[full.length-1]]}else plan=planThrow(k,n,tx,ty);const used=new Set(plan.map(p=>p.b));k.balls=k.balls.filter(b=>!used.has(b));const cid=n>1&&k.perk==='shove'?++G.seq:0,gid=n>1?++G.seq:0;
   for(const p of plan){p.b.x=p.pos[0];p.b.y=p.pos[1];launch(k,p.b,p.ang+err,sp,D,p.th);p.b.mult=n>1;p.b.clump=cid;p.b.grp=gid}
-  if(k.perk==='curve'&&n===1)k.mem.cs=-(k.mem.cs||1);
+  if(k.perk==='curve'&&!all)k.mem.cs=-(k.mem.cs||1);
   k.throwCD=k.perk==='sniper'?.14:.3;k.hold=0;k.lastThrow=G.t;const ang=Math.atan2(ty-k.y,tx-k.x);k.vx-=Math.cos(ang)*60*force;k.vy-=Math.sin(ang)*60*force;S.throw(k.x,k.y,force);if(n>1&&k.p)pop(k.x,k.y-40,(cid?'MEGA BALL x':'MULTISHOT x')+n,'#ffcf6a',.8)}
 function updBalls(dt){const P=G.map.P;const free=G.balls.filter(b=>!b.held);
   for(const b of G.balls){
@@ -611,6 +611,7 @@ function updBalls(dt){const P=G.map.P;const free=G.balls.filter(b=>!b.held);
       if(canCatch||goalie){const live=b.danger&&b.owner&&b.owner!==k;const thr=b.owner;b.held=k;k.balls.push(b);b.owner=null;b.danger=false;k.throwCD=Math.max(k.throwCD,.12);k.hold=0;
         if(live){k.sc.catches++;pop(k.x,k.y-34,'CATCH!','#7fe3ff');burst(b.x,b.y,8,'#bff3ff');S.catch(k.x,k.y);say(k,'hit',.4);
           if(goalie){k.mem.counter=G.t+.25}}else S.pick(k.x,k.y);continue}
+      if(b.owner===k&&b.danger)continue;
       if(d<k.r+BR+(b.clump&&b.danger?8:0)&&!friendly){
         if(GA&&(inSafe(k)||k.perk==='shove'&&k.dashT>0||k.snDash)){bounceOff(b,k,.3);if(k.dashT>0){pop(k.x,k.y-30,'SWAT!','#ffd23a',.7);S.block(k.x,k.y)}continue}
         if(b.danger&&b.owner!==k){const ba=Math.atan2(dy,dx);
@@ -1155,7 +1156,7 @@ document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{cfg.mode=b.d
 $('#bal').onchange=e=>{cfg.bal=e.target.checked;info()};$('#pow').onchange=e=>{cfg.pow=e.target.checked};$('#mus').onchange=e=>{cfg.mus=e.target.checked;au();if(cfg.mus)musicStart(G&&!G.demo?G.mode:'menu');else musicStop()};
 document.querySelectorAll('#diff button').forEach(b=>b.onclick=()=>{cfg.diff=b.dataset.v;press('#diff button','v',cfg.diff)});
 document.addEventListener('pointerdown',()=>{if(!A.c){au();if(cfg.mus&&!MU.timer)musicStart('menu')}},{once:false});$('#nkr').oninput=e=>{cfg.n=+e.target.value;$('#nk').textContent=cfg.n};
-function note(){const E={fire:'Clear waves of themed squads. You have 3 hearts.',tag:'Survive each wave of zombies until the timer runs out. 3 hearts.',dog:'Cross again and again as the bulldog pack grows. 3 hearts.',gaunt:'Cross again and again as more throwers line the sidelines. 3 hearts.',dodge:'Hold your side alone against wave after wave on the red side. 3 hearts.'};$('#mnote').textContent=cfg.mode==='endless'?E[cfg.g]+' Bosses every 3rd wave.':cfg.g==='dodge'?'Last team standing wins.':'Last kid standing wins.';$('#nkw').style.display=cfg.mode==='endless'?'none':''}
+function note(){const E={fire:'Clear waves of themed squads. You have 5 hearts.',tag:'Survive each wave of zombies until the timer runs out. 5 hearts.',dog:'Cross again and again as the bulldog pack grows. 5 hearts.',gaunt:'Cross again and again as more throwers line the sidelines. 5 hearts.',dodge:'Hold your side alone against wave after wave on the red side. 5 hearts.'};$('#mnote').textContent=cfg.mode==='endless'?E[cfg.g]+' Bosses every 3rd wave.':cfg.g==='dodge'?'Last team standing wins.':'Last kid standing wins.';$('#nkw').style.display=cfg.mode==='endless'?'none':''}
 function info(){const c=CHS[cfg.c],st=cfg.bal?BAL:c.st,acc={fire:'#ff7a2a',tag:'#8fd16a',dog:'#e5533d',gaunt:'#f7c948',dodge:'#5aa0ff'}[cfg.g];const ab=c.ab[cfg.g];
   const bars=cfg.g==='fire'||cfg.g==='gaunt'||cfg.g==='dodge'?[['Speed',st.spd/1.3],['Dash',st.dash/1.5],['Arm',st.pow/1.4],['Aim',st.acc],['Stamina',st.reg/1.5]]:[['Speed',st.spd/1.3],['Dash',st.dash/1.5],['Stamina',st.reg/1.5],['Sprint',(1/st.sc)/1.7],['Size',cfg.bal?.6:c.rad/31]];
   const I=$('#info');I.style.setProperty('--acc',acc);I.innerHTML=`<h3></h3><span class="tagp"></span><p></p><div class="bars">${bars.map(b=>`<span>${b[0]}</span><div class="bar"><i style="width:${Math.round(clamp(b[1],.08,1)*100)}%"></i></div>`).join('')}</div>`;
