@@ -79,7 +79,13 @@ h2{font:400 24px/1 'Luckiest Guy',Impact,sans-serif;letter-spacing:.04em;margin:
 .bar i{display:block;height:100%;background:var(--acc)}
 .seg{display:inline-grid;grid-template-columns:1fr 1fr;border:4px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 4px 0 var(--ink)}
 .seg button{background:var(--pan2);border:0;padding:8px 18px;cursor:pointer;font:400 19px 'Luckiest Guy',Impact,sans-serif;letter-spacing:.04em}
-.seg3{grid-template-columns:1fr 1fr 1fr}.seg button[aria-pressed=true]{background:var(--yel);color:var(--ink)}
+.seg3{grid-template-columns:1fr 1fr 1fr}
+#cust{border:4px solid var(--ink);border-radius:14px;background:var(--pan2);padding:10px 12px;display:grid;gap:6px;box-shadow:0 4px 0 var(--ink)}#cust[hidden]{display:none}
+.custhead,.crow{display:grid;grid-template-columns:1fr 118px 118px;align-items:center;gap:8px}.custhead b{font:400 15px 'Luckiest Guy',Impact,sans-serif;text-align:center;letter-spacing:.04em}
+#cust.solo .custhead,#cust.solo .crow{grid-template-columns:1fr 118px}#cust.solo #cB,#cust.solo .cB{display:none}#cust.solo #cA{visibility:hidden}
+.crow .nm{display:flex;align-items:center;gap:8px;font-weight:900}.crow img{width:34px;height:34px;object-fit:contain}
+.stp{display:grid;grid-template-columns:32px 1fr 32px;align-items:center;border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--cream)}.stp button{border:0;background:#5a4636;font:900 20px Nunito,sans-serif;cursor:pointer;height:30px;color:#fff3dc}.stp button:hover{background:var(--acc,#ffb02a)}.stp span{text-align:center;font:900 16px Nunito,sans-serif;color:var(--ink)}
+.custfoot{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}.btn.mini{font-size:14px;padding:6px 12px 4px}.seg button[aria-pressed=true]{background:var(--yel);color:var(--ink)}
 .opts{display:grid;gap:12px;margin-top:14px}
 .note{margin:0;color:var(--dim);font-size:15px;font-weight:700}
 .sw{display:flex;gap:10px;align-items:center;cursor:pointer}
@@ -98,7 +104,10 @@ kbd{white-space:nowrap;font:900 12px Nunito,sans-serif;border:2px solid var(--in
     <div class="pick" id="kids"></div>
     <div class="info" id="info"></div>
     <div class="opts">
-     <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center"><div class="seg" id="mode"><button data-v="classic" aria-pressed="true">Classic</button><button data-v="endless" aria-pressed="false">Endless</button></div><p class="note" id="mnote"></p></div>
+     <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center"><div class="seg seg3" id="mode"><button data-v="classic" aria-pressed="true">Classic</button><button data-v="endless" aria-pressed="false">Endless</button><button data-v="custom" aria-pressed="false">Custom</button></div><p class="note" id="mnote"></p></div>
+     <div id="cust" hidden><div class="custhead"><span></span><b id="cA">Bots</b><b id="cB">Red team</b></div><div id="custrows"></div>
+      <div class="custfoot"><label class="sw"><input type="checkbox" id="cme" checked><span>I play too (as the kid picked above)</span></label><span class="note" id="ctot"></span></div>
+      <div class="custfoot"><button class="btn mini" id="cclr">Clear</button><button class="btn mini" id="cmix">Random mix</button><button class="btn mini" id="cdupe">+1 each</button></div></div>
      <div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center"><div class="seg seg3" id="diff"><button data-v="easy" aria-pressed="false">Easy</button><button data-v="normal" aria-pressed="true">Normal</button><button data-v="hard" aria-pressed="false">Hard</button></div><p class="note">Bot difficulty</p></div>
      <label class="sw"><input type="checkbox" id="bal"><span>Balanced: everyone is a normal kid with no perks</span></label>
      <div style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center"><label class="sw"><input type="checkbox" id="pow" checked><span>Power-ups</span></label><button class="btn" id="puinfo" style="font-size:16px;padding:8px 14px 6px">What do they do?</button></div>
@@ -424,7 +433,7 @@ function stopAmb(){for(const s of A.amb)try{s.stop()}catch(e){}A.amb=[]}
 
 /* ===== state ===== */
 let G=null,paused=false;const keys={};const mouse={x:0,y:0};
-const cfg={g:'fire',m:'gym',c:0,bal:false,n:16,mode:'classic',diff:'normal',pow:true,mus:true};const DM={easy:.68,normal:1,hard:1.22};
+const cfg={cust:{briance:[2,1],sam:[2,1],calvin:[2,1],isaac:[2,1],billy:[2,1],sally:[2,1]},cme:true,g:'fire',m:'gym',c:0,bal:false,n:16,mode:'classic',diff:'normal',pow:true,mus:true};const DM={easy:.68,normal:1,hard:1.22};
 const BASE_SPD=255,BASE_DASH=770,GRAV=1400,BR=9.5;let UID=0;
 // per-mode stat multipliers from bot balance sims
 const TUNE={"fire":{"sally":{"pow":0.86,"spd":0.95},"briance":{"spd":0.92,"pow":0.95},"isaac":{"spd":1.2,"reg":1.15},"calvin":{"pow":0.94},"billy":{"spd":1.12,"pow":1.08},"sam":{"spd":1.03}},"dodge":{"sally":{"spd":1.1,"pow":1.05},"isaac":{"spd":0.97}},"tag":{"sam":{"spd":0.83},"sally":{"spd":0.96},"isaac":{"spd":1.16},"briance":{"spd":1.12},"billy":{"spd":0.94}},"dog":{"billy":{"spd":0.92},"sam":{"spd":0.93},"isaac":{"spd":1.25},"sally":{"spd":1.15},"briance":{"spd":0.95},"calvin":{"spd":0.95}},"gaunt":{"briance":{"spd":0.8},"sam":{"spd":0.82},"billy":{"spd":0.95},"calvin":{"spd":1.06},"isaac":{"spd":1.3,"reg":1.15},"sally":{"spd":1.2}}};
@@ -435,12 +444,16 @@ function persFor(c){return Math.random()<.6?pick(c.lean):pick(PK)}
 function start(opt={}){
   const M=MAPS[opt.m||cfg.m];UID=0;FCACHE.clear();const demo=!!opt.demo,g0=opt.g||cfg.g,dodge=g0==='dodge',mode=dodge?'fire':g0,endless=!demo&&cfg.mode==='endless';
   G={mode,dodge,mid:M.P.x+M.P.w/2,map:M,kids:[],me:null,balls:[],parts:[],texts:[],feed:[],t:0,shake:0,slow:0,over:false,overT:0,outs:[],cam:{x:M.P.x+M.P.w/2,y:M.P.y+M.P.h/2},banner:null,cd:0,ff:false,bd:null,demo,endless:null,fat:0,ot:false,hitstop:0,big:null,zwake:0,vs:Math.min(CW/1320,CH/860),seq:0,pus:[],puT:rand(7,11),dec:[],spec:0,pow:demo||cfg.pow};
-  if(!demo){const me=mkKid(CHS[cfg.c],true,cfg.bal,'You');G.me=me;G.kids.push(me)}
+  const custom=!demo&&cfg.mode==='custom';G.custom=custom;
+  if(!demo&&(!custom||cfg.cme)){const me=mkKid(CHS[cfg.c],true,cfg.bal,'You');G.me=me;G.kids.push(me);if(custom&&dodge)me.team=101}
   if(endless){startEndless();return}
-  const n=demo?(opt.n||14):cfg.n,cnt={};for(const c of CHS)cnt[c.id]=0;if(G.me)cnt[G.me.c.id]=1;
-  for(let i=G.kids.length;i<n;i++){const c=CHS[((demo?0:cfg.c)+i)%CHS.length];cnt[c.id]++;const sh=c.name.split(' ').pop();const k=mkKid(c,false,cfg.bal&&!demo,cnt[c.id]>1?sh+' '+cnt[c.id]:sh);k.pers=persFor(c);G.kids.push(k)}
+  if(custom){const cnt={};for(const c of CHS)cnt[c.id]=0;if(G.me)cnt[G.me.c.id]=1;
+    for(const c of CHS){const v=cfg.cust[c.id]||[0,0];for(let side=0;side<(dodge?2:1);side++)for(let j=0;j<v[side];j++){cnt[c.id]++;const sh=c.name.split(' ').pop();const k=mkKid(c,false,cfg.bal,cnt[c.id]>1?sh+' '+cnt[c.id]:sh);k.pers=persFor(c);if(dodge)k.team=side?102:101;G.kids.push(k)}}}
+  else{
+  const n=demo?(opt.n||14):cfg.n,cnt={};if(!custom){for(const c of CHS)cnt[c.id]=0;if(G.me)cnt[G.me.c.id]=1;
+  for(let i=G.kids.length;i<n;i++){const c=CHS[((demo?0:cfg.c)+i)%CHS.length];cnt[c.id]++;const sh=c.name.split(' ').pop();const k=mkKid(c,false,cfg.bal&&!demo,cnt[c.id]>1?sh+' '+cnt[c.id]:sh);k.pers=persFor(c);G.kids.push(k)}}}
   // squads
-  const bots=G.kids.filter(k=>!k.p).sort(()=>Math.random()-.5);let ti=0,i=0;if(dodge){const all=G.kids.slice().sort(()=>Math.random()-.5);if(G.me){all.splice(all.indexOf(G.me),1);all.unshift(G.me)}all.forEach((k,j)=>k.team=j%2?102:101);ti=9}while(!dodge&&i<bots.length&&ti<6&&Math.random()<.85){const sz=Math.random()<.6?2:3;if(i+sz>bots.length*.5)break;ti++;for(let j=0;j<sz;j++)bots[i+j].team=ti;i+=sz}
+  const bots=G.kids.filter(k=>!k.p).sort(()=>Math.random()-.5);let ti=0,i=0;if(dodge&&custom)ti=9;else if(dodge){const all=G.kids.slice().sort(()=>Math.random()-.5);if(G.me){all.splice(all.indexOf(G.me),1);all.unshift(G.me)}all.forEach((k,j)=>k.team=j%2?102:101);ti=9}while(!dodge&&i<bots.length&&ti<6&&Math.random()<.85){const sz=Math.random()<.6?2:3;if(i+sz>bots.length*.5)break;ti++;for(let j=0;j<sz;j++)bots[i+j].team=ti;i+=sz}
   for(const k of G.kids)if(!k.p)k.skill=clamp(k.skill*(demo?1:DM[cfg.diff]),.2,.98);
   // grudges
   for(const k of G.kids)if(k.pers==='grudge'){const o=G.me&&Math.random()<.5?G.me:pick(G.kids.filter(o=>o!==k&&o.team!==k.team||!k.team));if(o!==k)k.nem=o}
@@ -482,7 +495,7 @@ function squadFor(w){const E=G.endless;if(!E.sbag||!E.sbag.length){E.sbag=SQUADS
 function spawnFar(minD){const me=G.me;for(let t=0;t<50;t++){const s=spotFree(30);if(hyp(s[0]-me.x,s[1]-me.y)>minD)return s}return spotFree(30)}
 function nextWave(){const E=G.endless,me=G.me;E.w++;const w=E.w,bossW=w%3===0,sq=squadFor(w);
   G.kids=G.kids.filter(k=>k===me||(G.mode==='fire'&&false));G.outs=[];FCACHE.clear();
-  const skill=clamp(.28+w*.045,.28,.9);let n=G.mode==='fire'?Math.min(18,1+Math.ceil(w*.85)):G.mode==='tag'?Math.min(14,Math.ceil(w*.75)):G.mode==='gaunt'?Math.min(10,1+Math.ceil(w*.5)):Math.min(12,Math.ceil(w*.7));if(bossW)n=Math.max(1,Math.floor(n*.5));
+  const skill=G.mode==='fire'?clamp(.18+w*.035,.18,.75):clamp(.28+w*.045,.28,.9);let n=G.mode==='fire'?Math.min(14,Math.ceil(w*.65)+(w>1?1:0)):G.mode==='tag'?Math.min(14,Math.ceil(w*.75)):G.mode==='gaunt'?Math.min(10,1+Math.ceil(w*.5)):Math.min(12,Math.ceil(w*.7));if(bossW)n=Math.max(1,Math.floor(n*.5));
   const ids=sq[0]||CHS.map(c=>c.id);const made=[];
   for(let i=0;i<n;i++){const c=CHI[pick(ids)];const k=mkKid(c,false,cfg.bal,c.name.split(' ').pop());k.pers=persFor(c);k.skill=clamp((skill+rand(-.08,.08))*DM[cfg.diff],.25,.98);k.team=99;made.push(k)}
   if(bossW){const E2=G.endless;if(!E2.bag||!E2.bag.length){E2.bag=BOSSORD.slice().sort(()=>Math.random()-.5);if(E2.last&&E2.bag[0]===E2.last)E2.bag.push(E2.bag.shift())}const bid=E2.bag.shift();E2.last=bid;const c=CHI[bid],B=BOSS[bid];const k=mkKid(c,false,false,B.n);k.boss={id:bid,...B,t:0,cd:2};k.r=c.rad*B.sz;k.mass=6;k.hp=k.maxhp=G.mode==='fire'?Math.max(2,B.hp-1)+Math.floor(w/9):1;k.skill=Math.min(.95,skill+.1);k.pers='hothead';k.team=99;k.st={...c.st,spd:c.st.spd*B.spd,cap:99};made.unshift(k)}
@@ -565,7 +578,7 @@ function poofBall(b){burst(b.x,b.y,8,'#ffd1a8');if(b.held){b.held.balls=b.held.b
 function launch(k,b,ang,sp,D,th){b.curve=0;b.curveLeft=0;if(th){ang+=th;b.curve=-Math.sign(th)*2*sp*Math.sin(Math.abs(th))/D;b.curveLeft=2*Math.abs(th)}
   b.vx=Math.cos(ang)*sp+k.vx*.25;b.vy=Math.sin(ang)*sp+k.vy*.25;[b.vz,b.gm]=arcVz(D,sp,th);b.z=26;b.held=null;b.owner=k;b.bounces=0;b.danger=true;b.near=null;b.clump=0;b.sn=k.perk==='sniper'?1:0;if(b.sn){b.vz=25;b.z=24}b.blue=!!(k.fx&&k.fx.blue>0);G.seq++;b.seq=G.seq}
 function arcVz(D,sp,th){const t=Math.abs(th||0);if(t<.01)return[clamp(GRAV*(D*1.35/sp)/2,140,420),1];const T=D*1.04*(t/Math.sin(t))/sp,vz=300;return[vz,clamp(2*vz/(T*GRAV),.2,1)]}
-function throwSpeed(k,n,force){return 760*k.st.pow*force*(n>1&&k.perk!=='shove'&&k.perk!=='curve'?.93:1)*(G.ot?1.15:1)*(G.mode==='gaunt'?.86:1)*(k.fx&&k.fx.blue>0?1.15:1)}
+function throwSpeed(k,n,force){return 760*k.st.pow*force*(G.endless&&!k.p&&G.mode==='fire'?.85:1)*(n>1&&k.perk!=='shove'&&k.perk!=='curve'?.93:1)*(G.ot?1.15:1)*(G.mode==='gaunt'?.86:1)*(k.fx&&k.fx.blue>0?1.15:1)}
 function planThrow(k,n,tx,ty){const ang=Math.atan2(ty-k.y,tx-k.x),out=[];
   if(k.perk==='shove'&&n>1){const c=handPos(k,0),cx=c[0],cy=c[1];for(let i=0;i<n;i++){const ring2=i===0?0:Math.ceil((Math.sqrt(9+12*i)-3)/6),r=ring2*BR*2.05,a=i===0?0:(i/(6*ring2))*TAU+ring2;const px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;out.push({b:k.balls[i],ang,th:0,pos:[px,py],clump:1})}return out}
   if(k.perk==='curve'){if(n===1)return[{b:k.balls[0],ang,th:.45*(-(k.mem.cs||1)),pos:handPos(k,0)}];const tot=Math.min(2.2,.5*n);for(let i=0;i<n;i++){const th=-tot/2+tot*i/(n-1);out.push({b:k.balls[i],ang,th:Math.abs(th)<.05?0:th,pos:handPos(k,i)})}return out}
@@ -679,7 +692,7 @@ function aiFire(k,dt){const PS=PERS[k.pers]||PERS.hothead,f=fat();
       else if(k.perk==='dive'&&!k.boss&&(k.mem.rush>G.t||d<300&&G.t>(k.mem.nextRush??(k.mem.nextRush=G.t+rand(3,7)))&&(k.mem.rush=G.t+1.6,k.mem.nextRush=G.t+rand(6,11),say(k,'chase',.6),1))&&(!G.dodge||d<140)){ix=dx/d;iy=dy/d;spr=true;k.face=Math.atan2(dy,dx);if(d<210&&k.sta>.45&&k.dashT<=0&&Math.random()<dt*4)doDash(k,dx+tg.vx*.15,dy+tg.vy*.15)}
       else{if(!k.mem.want)k.mem.want=PS.keep*rand(.85,1.15);if(!k.mem.side)k.mem.side=Math.random()<.5?-1:1;const rad=clamp((d-k.mem.want)/120,-1,1);
         ix=dx/d*rad-dy/d*k.mem.side*.75;iy=dy/d*rad+dx/d*k.mem.side*.75;if(Math.random()<dt*(k.pers==='trickster'?2.2:.5))k.mem.side*=-1;
-        k.face=Math.atan2(dy,dx);k.hold+=dt;if(!k.mem.aim)k.mem.aim=rand(PS.aim[0],PS.aim[1])*(1.3-k.skill*.5)*(1-.5*f)*(k.boss?.5:1)*(k.perk==='sniper'?.55:k.perk==='dive'?.5:1);
+        k.face=Math.atan2(dy,dx);k.hold+=dt;if(!k.mem.aim)k.mem.aim=rand(PS.aim[0],PS.aim[1])*(1.3-k.skill*.5)*(1-.5*f)*(k.boss?.5:1)*(k.perk==='sniper'?.55:k.perk==='dive'?.5:1)*(G.endless&&G.mode==='fire'?1.35:1);
         if(k.pers==='trickster'&&!k.mem.feint&&k.hold>k.mem.aim*.6){k.mem.feint=1;doDash(k,-dy/d*k.mem.side,dx/d*k.mem.side)}
         if(k.perk==='shove'&&d<150&&tg.balls.length&&k.sta>.6&&Math.random()<dt*3)doDash(k,dx/d,dy/d);
         const ready=k.hold>k.mem.aim&&d<RNG&&k.throwCD<=0&&(k.sta>=.42||k.pers==='hothead'||k.boss||(k.sta>=.2&&d<260));
@@ -1140,23 +1153,32 @@ function showOver(){const me=G.me;const sfx=n=>n%10==1&&n%100!=11?'st':n%10==2&&
   if(G.endless){const E=G.endless;$('#ovT').textContent='Wave '+E.w;$('#ovI').src=me.c.url;$('#ovN').textContent=me.c.name;$('#ovP').textContent=`You reached wave ${E.w}${E.kills?' and took out '+E.kills+' kid'+(E.kills>1?'s':''):''}. Best: wave ${Math.max(E.best,E.w)}.`}
   else{const w=G.winner;$('#ovT').textContent=w===me?'You win!':'Recess is over';$('#ovI').src=w.c.url;$('#ovN').textContent=w===me?'You ('+w.c.name+')':w.name;
     const order=[w].concat(G.outs.slice().reverse().filter(k=>k!==w));for(const k of G.kids)if(!order.includes(k))order.splice(1,0,k);const place=order.indexOf(me)+1;
-    $('#ovP').textContent=w===me?`Last kid standing out of ${G.kids.length}${me.kills?', with '+me.kills+(G.mode==='fire'?' hit':' tag')+(me.kills>1?'s':''):''}.`:`${w.name} was the last one standing. You came ${place}${sfx(place)} of ${G.kids.length}.`;
-    order.slice(0,10).forEach(k=>{const li=document.createElement('li');li.textContent=k.p?'You':k.name;if(k.p)li.className='me';L.appendChild(li)});if(place>10){const li=document.createElement('li');li.textContent='… You ('+place+sfx(place)+')';li.className='me';L.appendChild(li)}}
-  const sc=me.sc,isT=G.mode==='tag'||G.mode==='dog';const parts=isT?[[sc.tags,'tag']]:[[sc.hits,'hit'],[sc.catches,'catch'],[sc.blocks,'block'],[sc.close,'close call']];
+    $('#ovP').textContent=w===me?`Last kid standing out of ${G.kids.length}${me.kills?', with '+me.kills+(G.mode==='fire'?' hit':' tag')+(me.kills>1?'s':''):''}.`:(G.dodge?((G.winTeam===101?'Blue':'Red')+' team wins! '):'')+(me?`${w.name} was the last one standing. You came ${place}${sfx(place)} of ${G.kids.length}.`:G.dodge?`${w.name} led the way.`:`${w.name} was the last one standing out of ${G.kids.length}.`);
+    order.slice(0,10).forEach(k=>{const li=document.createElement('li');li.textContent=k.p?'You':k.name;if(k.p)li.className='me';L.appendChild(li)});if(me&&place>10){const li=document.createElement('li');li.textContent='… You ('+place+sfx(place)+')';li.className='me';L.appendChild(li)}}
+  const sc=me?me.sc:{tags:0,hits:0,catches:0,blocks:0,close:0},isT=G.mode==='tag'||G.mode==='dog';const parts=isT?[[sc.tags,'tag']]:[[sc.hits,'hit'],[sc.catches,'catch'],[sc.blocks,'block'],[sc.close,'close call']];
   const mvp=G.kids.slice().sort((a,b)=>(isT?b.sc.tags-a.sc.tags:b.sc.hits-a.sc.hits))[0];
-  $('#ovS').textContent='Your game: '+parts.map(p=>p[0]+' '+p[1]+(p[0]===1?'':p[1]==='catch'?'es':'s')).join(' · ')+(mvp&&(isT?mvp.sc.tags:mvp.sc.hits)?' · MVP: '+(mvp.p?'You':mvp.name)+' ('+(isT?mvp.sc.tags+' tags':mvp.sc.hits+' hits')+')':'');
+  $('#ovS').textContent=(me?'Your game: '+parts.map(p=>p[0]+' '+p[1]+(p[0]===1?'':p[1]==='catch'?'es':'s')).join(' · '):'')+(mvp&&(isT?mvp.sc.tags:mvp.sc.hits)?(me?' · ':'')+'MVP: '+(mvp.p?'You':mvp.name)+' ('+(isT?mvp.sc.tags+' tags':mvp.sc.hits+' hits')+')':'');
   $('#over').hidden=false;$('#again').focus()}
-function go_(){au();$('#menu').hidden=true;$('#over').hidden=true;$('#pause').hidden=true;paused=false;start();startAmb(G.map);if(cfg.mus)musicStart(G.mode);cv.focus()}
+function custOK(){if(cfg.mode!=='custom')return null;const v=id=>cfg.cust[id]||[0,0];let a=0,b=0;for(const c of CHS){a+=v(c.id)[0];b+=v(c.id)[1]}const me=cfg.cme?1:0;
+  if(cfg.g==='dodge'){if(a+me<1||b<1)return 'Dodgeball needs at least one kid on each team.';return null}if(a+me<2)return 'Add at least '+(2-me)+' more bot'+(2-a-me>1?'s':'')+'.';return null}
+function custUI(){const dz=cfg.g==='dodge',rows=$('#custrows');$('#cust').classList.toggle('solo',!dz);$('#cA').textContent=dz?'Blue team':'Bots';$('#cme').nextElementSibling.textContent='I play too (as the kid picked above'+(dz?', on Blue)':')');
+  if(!rows.children.length)for(const c of CHS){const r=document.createElement('div');r.className='crow';r.innerHTML=`<span class="nm"><img alt=""><span></span></span><div class="stp cA"><button data-d="-1" aria-label="fewer">−</button><span>0</span><button data-d="1" aria-label="more">+</button></div><div class="stp cB"><button data-d="-1" aria-label="fewer">−</button><span>0</span><button data-d="1" aria-label="more">+</button></div>`;
+    r.querySelector('img').src=c.url;r.querySelector('.nm span').textContent=c.name;
+    [['.cA',0],['.cB',1]].forEach(([q,side])=>r.querySelectorAll(q+' button').forEach(bt=>bt.onclick=()=>{const v=cfg.cust[c.id]=cfg.cust[c.id]||[0,0];v[side]=clamp(v[side]+ +bt.dataset.d,0,15);custUI()}));r.dataset.id=c.id;rows.append(r)}
+  let tot=0;for(const r of rows.children){const v=cfg.cust[r.dataset.id]||[0,0];r.querySelector('.cA span').textContent=v[0];r.querySelector('.cB span').textContent=v[1];tot+=v[0]+(dz?v[1]:0)}
+  const e=custOK();$('#ctot').textContent=e||(tot+(cfg.cme?1:0))+' kids total'+(tot>40?' (that is a lot!)':'')}
+function go_(){const ce=custOK();if(ce){$('#ctot').textContent=ce;$('#ctot').style.color='#ff8f6b';setTimeout(()=>$('#ctot').style.color='',900);return}au();$('#menu').hidden=true;$('#over').hidden=true;$('#pause').hidden=true;paused=false;start();startAmb(G.map);if(cfg.mus)musicStart(G.mode);cv.focus()}
 $('#play').onclick=go_;$('#again').onclick=go_;$('#restart').onclick=go_;$('#resume').onclick=()=>setPause(false);
 const toMenu=()=>{paused=false;if(cfg.mus)musicStart('menu');$('#over').hidden=true;$('#pause').hidden=true;$('#menu').hidden=false;stopAmb();start({demo:true,g:cfg.g,m:cfg.m})};$('#tomenu').onclick=toMenu;$('#quit').onclick=toMenu;
 function press(sel,attr,val){document.querySelectorAll(sel).forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===val))}
 document.querySelectorAll('#games .card').forEach(b=>b.onclick=()=>{cfg.g=b.dataset.g;press('#games .card','g',cfg.g);info();note();if(G&&G.demo)start({demo:true,g:cfg.g,m:cfg.m})});
 document.querySelectorAll('#places .card').forEach(b=>b.onclick=()=>{cfg.m=b.dataset.m;press('#places .card','m',cfg.m);if(G&&G.demo)start({demo:true,g:cfg.g,m:cfg.m})});
 document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{cfg.mode=b.dataset.v;press('#mode button','v',cfg.mode);note()});
+$('#cme').onchange=e=>{cfg.cme=e.target.checked;custUI()};$('#cclr').onclick=()=>{cfg.cust={};custUI()};$('#cdupe').onclick=()=>{for(const c of CHS){const v=cfg.cust[c.id]=cfg.cust[c.id]||[0,0];v[0]=Math.min(15,v[0]+1);if(cfg.g==='dodge')v[1]=Math.min(15,v[1]+1)}custUI()};$('#cmix').onclick=()=>{cfg.cust={};const n=cfg.g==='dodge'?6:12;for(let i=0;i<n;i++){const c=pick(CHS);const v=cfg.cust[c.id]=cfg.cust[c.id]||[0,0];v[0]++;if(cfg.g==='dodge'){const d=pick(CHS);const w=cfg.cust[d.id]=cfg.cust[d.id]||[0,0];w[1]++}}custUI()};
 $('#bal').onchange=e=>{cfg.bal=e.target.checked;info()};$('#pow').onchange=e=>{cfg.pow=e.target.checked};$('#mus').onchange=e=>{cfg.mus=e.target.checked;au();if(cfg.mus)musicStart(G&&!G.demo?G.mode:'menu');else musicStop()};
 document.querySelectorAll('#diff button').forEach(b=>b.onclick=()=>{cfg.diff=b.dataset.v;press('#diff button','v',cfg.diff)});
 document.addEventListener('pointerdown',()=>{if(!A.c){au();if(cfg.mus&&!MU.timer)musicStart('menu')}},{once:false});$('#nkr').oninput=e=>{cfg.n=+e.target.value;$('#nk').textContent=cfg.n};
-function note(){const E={fire:'Clear waves of themed squads. You have 5 hearts.',tag:'Survive each wave of zombies until the timer runs out. 5 hearts.',dog:'Cross again and again as the bulldog pack grows. 5 hearts.',gaunt:'Cross again and again as more throwers line the sidelines. 5 hearts.',dodge:'Hold your side alone against wave after wave on the red side. 5 hearts.'};$('#mnote').textContent=cfg.mode==='endless'?E[cfg.g]+' Bosses every 3rd wave.':cfg.g==='dodge'?'Last team standing wins.':'Last kid standing wins.';$('#nkw').style.display=cfg.mode==='endless'?'none':''}
+function note(){const E={fire:'Clear waves of themed squads. You have 5 hearts.',tag:'Survive each wave of zombies until the timer runs out. 5 hearts.',dog:'Cross again and again as the bulldog pack grows. 5 hearts.',gaunt:'Cross again and again as more throwers line the sidelines. 5 hearts.',dodge:'Hold your side alone against wave after wave on the red side. 5 hearts.'};$('#mnote').textContent=cfg.mode==='endless'?E[cfg.g]+' Bosses every 3rd wave.':cfg.g==='dodge'?'Last team standing wins.':'Last kid standing wins.';$('#nkw').style.display=cfg.mode!=='classic'?'none':'';$('#cust').hidden=cfg.mode!=='custom';if(cfg.mode==='custom'){$('#mnote').textContent='Pick exactly who is in the game.';custUI()}}
 function info(){const c=CHS[cfg.c],st=cfg.bal?BAL:c.st,acc={fire:'#ff7a2a',tag:'#8fd16a',dog:'#e5533d',gaunt:'#f7c948',dodge:'#5aa0ff'}[cfg.g];const ab=c.ab[cfg.g];
   const bars=cfg.g==='fire'||cfg.g==='gaunt'||cfg.g==='dodge'?[['Speed',st.spd/1.3],['Dash',st.dash/1.5],['Arm',st.pow/1.4],['Aim',st.acc],['Stamina',st.reg/1.5]]:[['Speed',st.spd/1.3],['Dash',st.dash/1.5],['Stamina',st.reg/1.5],['Sprint',(1/st.sc)/1.7],['Size',cfg.bal?.6:c.rad/31]];
   const I=$('#info');I.style.setProperty('--acc',acc);I.innerHTML=`<h3></h3><span class="tagp"></span><p></p><div class="bars">${bars.map(b=>`<span>${b[0]}</span><div class="bar"><i style="width:${Math.round(clamp(b[1],.08,1)*100)}%"></i></div>`).join('')}</div>`;
