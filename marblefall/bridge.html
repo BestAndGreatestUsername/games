@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marblefall</title>
+<meta name="claude:search" content="The battles of Marblefall. White marble halls stand over red lava; cannons fire glowing orbs, and the player places mirrors, lenses and crystals to bend that light into waves of glass marbles while bridges fall and floors turn. 3D tower defense, light puzzle, boss fights.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Quattrocento:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chisel.css">
+<style>
+:root{color-scheme:light;--ink:#fbf3e8;--gold:#f0c06a}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0;overflow:hidden;background:#2a0708}
+body{color:var(--dark);font:17px/1.3 "Alegreya Sans","Gill Sans",Candara,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button,.go{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;text-decoration:none}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:var(--carve);font-weight:700;margin:0;line-height:1.02}[hidden]{display:none!important}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.ui{position:fixed;z-index:2;transition:opacity .4s}body:not(.playing) .ui,.film .ui.dim{opacity:0;pointer-events:none}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:square;stroke-linejoin:miter}svg .f{fill:currentColor;stroke-width:1}
+.icon{width:44px;height:42px;display:grid;place-items:center;color:var(--paint);--form:polygon(4px 0,calc(100% - 3px) 0,100% 5px,100% calc(100% - 4px),calc(100% - 5px) 100%,3px 100%,0 calc(100% - 5px),0 3px);--deep:4px;filter:drop-shadow(0 3px 4px #1a020470)}.icon svg{filter:drop-shadow(0 1px 0 #fffdf8)}.icon.on{color:var(--gilt)}.icon.on::before{background-image:var(--red-stone);background-size:420px}.icon.on svg{filter:none}
+#top{left:0;right:0;top:0;display:flex;align-items:flex-start;gap:10px;padding:10px 12px 0;pointer-events:none}#top>*{pointer-events:auto}
+#stats{display:flex;gap:16px;padding:0 16px 0 9px;height:46px;align-items:center;--deep:5px}.test.stock #stats{display:none}
+.stat{display:flex;align-items:center;gap:4px;font:700 25px/1 var(--carve);font-variant-numeric:tabular-nums lining-nums;color:var(--paint)}.stat canvas{width:42px;height:42px;margin:-4px 0;filter:drop-shadow(0 3px 2px #3a120e55)}.stat.low{color:#d0140c}.stat.bump canvas{animation:bump .3s ease}@keyframes bump{40%{transform:translateY(-5px) scale(1.16)}}.test .lives,.stock .gl{display:none}
+#kind{height:46px;padding:0 20px 0 8px;display:flex;align-items:center;--deep:5px}#kind svg{width:32px;height:32px;padding:6px}#type{margin-top:16px}#type .kind{font-size:25px}#type .kind svg{width:44px;height:44px}
+.tools{display:flex;gap:5px;margin-left:auto}
+#coming{left:12px;top:64px;width:max-content;min-width:132px;max-width:min(300px,60vw);padding:13px 20px 16px 17px;display:grid;gap:5px;line-height:1.1;pointer-events:none;--at:70% 20%}#coming>b{font:700 31px/1 var(--carve);color:var(--paint);text-shadow:var(--cut-big);padding-bottom:7px;margin-bottom:2px;border-bottom:2px solid #8e1712;box-shadow:0 1px 0 #fffaf0}#coming small{font:400 17px/1 "Alegreya Sans",sans-serif;color:var(--faint);text-shadow:none;margin-left:7px}#coming>div{display:flex;flex-wrap:wrap;align-items:center;gap:1px 8px}#coming i{font-style:normal;width:42px;color:var(--faint)}#coming span{display:flex;align-items:center;font:700 19px/1 var(--carve);font-variant-numeric:lining-nums tabular-nums;pointer-events:auto;cursor:pointer}#coming canvas{width:47px;height:47px;margin:-2px 0;filter:drop-shadow(0 4px 2px #3a120e4d)}
+#coming canvas,#doors canvas{transition:transform .12s ease-out}#coming span:hover canvas,#doors span:hover canvas{transform:translateY(-4px)}#coming span:focus-visible,#doors span:focus-visible{outline:2px solid var(--paint)}#coming .next{opacity:.7}#coming .next:hover{opacity:1}#coming .next canvas{width:33px;height:33px}
+#coming .bad{margin:7px -8px 0 -7px;padding:5px 13px 6px 9px;--deep:4px}#coming .bad i{color:var(--gilt);width:auto;font-weight:700;font-size:18px}#coming .bad span{color:var(--gilt)}#coming .bad:has(span:nth-of-type(3)) i{width:100%;padding:3px 0 0 3px}#coming .good{margin-top:8px;width:46px;height:42px;justify-content:center;color:#eafff0;--deep:4px;text-shadow:none}#coming .good::before,#coming .good::after{filter:hue-rotate(128deg) saturate(.75) brightness(1.25)}#coming .good svg{stroke-width:3.4;filter:drop-shadow(0 -1px 0 #04251a)}#coming .wait{margin:12px 0 4px 4px;width:40px;height:22px;background:radial-gradient(circle at 4px 50%,var(--paint) 3.2px,#0000 3.7px),radial-gradient(circle at 20px 50%,var(--paint) 3.2px,#0000 3.7px),radial-gradient(circle at 36px 50%,var(--paint) 3.2px,#0000 3.7px);animation:wait .9s steps(3) infinite}@keyframes wait{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -34% 0 0)}}
+#doors{inset:0;pointer-events:none;z-index:1}#doors>div{position:absolute;left:0;top:0;padding:4px 12px 6px 9px;display:grid;line-height:1.1;--deep:4px;filter:drop-shadow(0 3px 3px #1a020466);will-change:transform}#doors>div>div{display:flex;align-items:center;gap:0 5px;white-space:nowrap}#doors i{font-style:normal;font-size:15px;width:33px;color:var(--faint)}#doors span{display:flex;align-items:center;font:700 17px/1 var(--carve);font-variant-numeric:lining-nums tabular-nums;pointer-events:auto;cursor:pointer}#doors canvas{width:34px;height:34px;margin:-2px 0}#doors .next{opacity:.7}#doors .next canvas{width:27px;height:27px}
+#who{right:14px;top:66px;display:flex;align-items:center;gap:8px;width:min(310px,calc(100vw - 32px));padding:9px 20px 13px 10px;--at:10% 80%}#who canvas{width:78px;height:78px;flex:none;filter:drop-shadow(0 5px 3px #3a120e55)}#who div{flex:1}#who b{display:block;font:700 21px/1.05 var(--carve);color:var(--paint)}#who span{display:block;line-height:1.15;margin-top:3px}#who i{display:block;height:8px;margin-top:9px;background:#cdbab0;box-shadow:inset 0 2px 2px #4a1a1477,0 1px 0 #fffaf0;overflow:hidden}#who u{display:block;height:100%;background:var(--paint);transition:width .15s}
+#foot{left:0;right:0;bottom:0;padding:0 10px 12px;display:grid;justify-items:center;gap:12px;pointer-events:none}#foot>*{pointer-events:auto}
+#info{font-size:19px;padding:7px 22px 9px;opacity:0;transform:translateY(16px);transition:opacity .1s,transform .13s cubic-bezier(.5,0,.9,.6);pointer-events:none!important;--deep:4px}#info.on{opacity:1;transform:none;transition:opacity .05s,transform .16s cubic-bezier(.2,.8,.4,1)}
+/* a ledge for the pieces to stand on */
+#deck{position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:center;gap:4px 18px;max-width:100%;padding:0 34px 13px;filter:drop-shadow(0 10px 10px #1a02047a)}
+#deck::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:44px;height:27px;clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 100%,0 100%);background:linear-gradient(#5a26203d,#fff0 55%,#ffffff70),var(--stone) 20% 10%/820px}
+#deck::after{content:"";position:absolute;z-index:-2;inset:auto 0 0;height:45px;clip-path:polygon(0 0,100% 0,100% 7px,calc(100% - 7px) 10px,calc(100% - 7px) calc(100% - 9px),calc(100% - 13px) calc(100% - 7px),calc(100% - 13px) 100%,13px 100%,13px calc(100% - 7px),7px calc(100% - 9px),7px 10px,0 7px);background:linear-gradient(#fffdf8 0 2px,#fff0 3px 5px,#4a1f1a73 7px,#4a1f1a24 10px,#fff0 15px 34px,#4a1f1a59 36px,#fff0 38px),var(--stone) 50% 60%/820px}
+#tray{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+#tray button{position:relative;width:78px;padding:0;display:grid;justify-items:center}#tray button>canvas{width:72px;height:72px;margin-bottom:0;filter:drop-shadow(5px 5px 2px #3a120e55);transition:transform .12s ease-out,filter .12s ease-out}#tray b{height:28px;font:700 20px/28px var(--carve);font-variant-numeric:lining-nums tabular-nums;color:var(--paint);text-shadow:var(--cut)}#tray button:hover canvas,#tray button:hover .ham{transform:translateY(-6px);filter:drop-shadow(7px 12px 4px #3a120e4d)}
+#tray [aria-pressed=true]>canvas,#tray [aria-pressed=true] .ham{transform:translateY(-17px) scale(1.12)!important;filter:drop-shadow(0 0 7px #ffd06a) drop-shadow(8px 18px 5px #3a120e55)!important}#tray [aria-pressed=true]::before{content:"";position:absolute;left:8px;right:8px;bottom:29px;height:17px;border-radius:50%;background:radial-gradient(closest-side,#ffb52ee6,#ffb52e00)}#tray .poor canvas,#tray .poor .ham{filter:grayscale(.85) opacity(.42)!important}#tray .poor b{opacity:.4}
+.ham{width:72px;height:72px;display:grid;place-items:end center;transition:transform .12s ease-out}.ham canvas{margin:0!important;width:66px;height:66px}
+.tip{position:absolute;bottom:100%;left:50%;width:218px;margin-bottom:22px;padding:11px 16px 14px;transform:translateX(-50%);opacity:0;pointer-events:none;transition:opacity .08s .12s;text-align:center;line-height:1.2;font-size:16.500px;z-index:3}.tip.stone{position:absolute}.tip strong{display:block;margin-bottom:3px;font:700 19px/1.1 var(--carve);color:var(--paint)}
+.fresh{position:absolute!important;left:0;right:0;bottom:100%;width:max-content;margin:0 auto 14px!important;padding:6px 24px 9px;font:700 20px/1.2 var(--carve);color:var(--paint);pointer-events:none;transition:opacity .3s;--deep:4px}.fresh.out{opacity:0}
+#side{display:flex;align-items:flex-end;gap:12px;padding-bottom:3px}#clear{position:relative;height:28px;font:700 16px/28px var(--carve);color:var(--paint);text-shadow:var(--cut);white-space:nowrap}#clear:hover{color:#c8201a}#clear:hover .tip{opacity:1}#clear .tip{white-space:normal;font-weight:400;font-family:"Alegreya Sans",sans-serif}#clear:disabled{opacity:.35;pointer-events:none}#clear.sure{color:#e0160c}#undo{width:30px;height:28px;color:var(--paint)}#undo svg{filter:drop-shadow(0 1px 0 #fffdf8)}#undo:hover{color:#c8201a}#undo:disabled{opacity:.35;pointer-events:none}
+#tray kbd{position:absolute;left:7px;bottom:3px;font:500 13px/1 "Alegreya Sans",sans-serif;color:var(--faint);opacity:0;transition:opacity .15s}@media(pointer:fine){#deck:hover kbd{opacity:.9}}
+#call{min-width:128px;margin:0 -4px 6px 4px}#call:disabled{filter:grayscale(.6) opacity(.6)}
+#nav{right:12px;bottom:14px;display:grid;grid-template-columns:44px 44px;gap:7px 5px}#nav .icon{touch-action:none}#nav #view{grid-column:1/3;width:93px}
+#start,#end{position:fixed;z-index:5}#start{inset:0;display:grid;align-content:end;justify-items:start;padding:0 max(3.4vw,14px) max(6vh,24px);pointer-events:none}#start>*{pointer-events:auto}#start .tablet{max-width:min(860px,94vw)}#start h1{font-size:clamp(36px,5.700vw,84px);line-height:.98;text-wrap:balance}#start p{font-size:clamp(19px,1.75vw,24px);line-height:1.25;margin:14px 0 0;max-width:31em}#how{display:block;font-size:17px;color:var(--faint);margin-top:4px}#start .btns{margin:24px 0 0 calc(var(--wing) + 20px)}#keys{color:var(--faint);margin-top:10px;font-size:15.500px}
+.back{position:absolute!important;left:max(3.4vw,14px);top:18px;padding:9px 20px 11px;color:var(--paint);font:700 17px/1.1 var(--carve);text-decoration:none;--deep:4px}@media(pointer:coarse){.mouse{display:none}}@media(pointer:fine){.touch{display:none}}
+.go{display:inline-grid;place-items:center;padding:4px 32px 6px;min-height:56px;font:700 23px/1 var(--carve);white-space:nowrap;--deep:7px}.go.plain{font-size:18px;color:var(--paint);padding:4px 24px 6px}.btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;--wing:44px}
+#end{inset:0;display:grid;align-content:center;justify-items:center;text-align:center;padding:0 16px 8vh;pointer-events:none}#end>*{pointer-events:auto}#end .tablet{max-width:94vw}#end h2{font-size:clamp(34px,5.600vw,78px)}#end p{margin:14px 0 0;font-size:20px}#end .btns{margin-top:28px}
+body:has(#end:not([hidden])) :is(#foot,#nav,#coming,#who){opacity:0;pointer-events:none}
+#loading{position:fixed;inset:0;z-index:6;display:grid;align-content:end;justify-items:start;padding:0 max(3.4vw,14px) max(6vh,24px);background:#2a0708 center/cover;transition:opacity .5s ease}#loading.off{opacity:0;pointer-events:none}#loading .stone{padding:13px 30px 16px;font:700 24px/1 var(--carve);color:var(--paint)}#loading a{color:var(--paint)}#loading i{display:inline-block;width:1.4em;text-align:left;font-style:normal;animation:wait 1.2s steps(3) infinite}
+@media(pointer:fine){#tray button:hover .tip{opacity:1}}@media(pointer:coarse){#tray [aria-pressed=true] .tip{opacity:1}#tray .tip{position:fixed;bottom:calc(var(--deck,130px) + 30px);width:min(300px,92vw)}}
+@media(max-width:820px){#nav{bottom:140px}#coming>b{font-size:25px}#coming canvas{width:38px;height:38px}#coming{max-width:200px;padding:10px 14px 13px 12px}#deck{padding:0 18px 13px;gap:4px 8px}#tray button{width:62px}#call{min-width:92px;padding:4px 18px 6px}.tablet{--wing:26px;padding:20px calc(var(--wing) + 20px) 24px}}
+@media(prefers-reduced-motion:reduce){.ui,#tray canvas,#info{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="top" class="ui dim">
+  <a class="icon stone press" href="index.html" aria-label="All levels" title="All levels"><svg viewBox="0 0 24 24"><path d="M14.500 4.500L7 12l7.500 7.500"/></svg></a>
+  <span id="stats" class="stone"><span class="stat lives" title="Lives"><i id="lifeI"></i><span id="lives"></span></span>
+  <span class="stat gl" title="Glass"><i id="glassI"></i><span id="glass"></span></span></span>
+  <span id="kind" class="stone"></span>
+  <span class="tools"><button class="icon stone press" id="index" aria-label="Index" title="Index (I)"><svg viewBox="0 0 24 24"><path d="M12 6.500C10 4.800 7 4.500 3.500 5v13.500c3.500-.5 6.500-.2 8.500 1.500 2-1.700 5-2 8.500-1.500V5C17 4.500 14 4.800 12 6.500zM12 6.500V20"/></svg></button><button class="icon stone press" id="pause" aria-label="Pause" title="Pause (P)"></button><button class="icon stone press" id="speed" aria-label="Faster" title="Faster (F)"><svg viewBox="0 0 24 24"><path class="f" d="M4 5.600l7.600 6.400L4 18.400zM12.600 5.600l7.600 6.400-7.600 6.400z"/></svg></button><button class="icon stone press" id="sound" aria-label="Sound" title="Sound (M)"></button></span>
+</div>
+
+<div id="doors" class="ui dim"></div><div id="coming" class="ui dim stone" hidden></div>
+<div id="who" class="ui dim stone" hidden></div>
+<div id="nav" class="ui dim"><button class="icon stone press" id="vL" aria-label="Turn left" title="Turn (Q)"><svg viewBox="0 0 24 24"><path d="M5 5v5h5M5.500 10a7.500 7.500 0 1 1-.7 5"/></svg></button><button class="icon stone press" id="vR" aria-label="Turn right" title="Turn (E)"><svg viewBox="0 0 24 24"><path d="M19 5v5h-5M18.500 10a7.500 7.500 0 1 0 .7 5"/></svg></button><button class="icon stone press" id="vOut" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="icon stone press" id="vIn" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button class="icon stone press" id="view" aria-label="Reset the view" title="Reset the view (V)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
+
+<div id="foot" class="ui dim"><div id="info" class="stone red"></div><div id="deck"><div id="tray"></div><div id="side"><button id="clear" aria-label="Clear all">Clear all<span class="tip stone">Takes back everything you’ve placed.</span></button><button id="undo" aria-label="Undo" title="Undo (Ctrl+Z)" hidden><svg viewBox="0 0 24 24"><path d="M8.500 5L4 9.500 8.500 14M4.500 9.500H14a5 5 0 0 1 0 10H9"/></svg></button></div><button class="go stone red press" id="call" hidden>Go</button></div></div>
+<div id="cap" aria-live="polite"></div><div id="end" hidden></div>
+<div id="start" hidden><a class="back stone press" href="index.html">All levels</a><div id="slab" class="stone tablet"><div class="rim"></div><h1 class="name carved">The bridge</h1><p id="blurb"></p><small id="how"></small><div id="type"></div><div id="keys"><span class="mouse">Drag to move. Right-drag to turn the view. Scroll to zoom.</span><span class="touch">Drag to move. Two fingers to zoom and turn.</span></div></div><div class="btns"><button class="go stone red press" id="go">Play</button><button class="go plain stone press" id="fresh" hidden>From the start</button></div></div>
+<div id="loading"><div class="stone">Loading<i>...</i></div></div><script>document.getElementById("loading").style.backgroundImage="url(img/v-"+(/^#[a-z]+$/.test(location.hash)?location.hash.slice(1):"first")+".jpg)"</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="deep-sim.js"></script>
+<script src="deep-map2.js"></script>
+<script src="deep-map3.js"></script>
+<script src="deep-map4.js"></script>
+<script src="deep-map5.js"></script>
+<script src="deep-map6.js"></script>
+<script src="deep-map7.js"></script>
+<script src="deep-map8.js"></script>
+<script src="deep-map9.js"></script>
+<script src="deep-map10.js"></script>
+<script src="deep-map.js"></script>
+<script src="deep-stone.js"></script>
+<script src="deep-mosaic.js"></script>
+<script src="deep-marble.js"></script>
+<script src="deep-build.js"></script>
+<script src="deep-places2.js"></script>
+<script src="deep-places3.js"></script>
+<script src="deep-places4.js"></script>
+<script src="deep-places5.js"></script>
+<script src="deep-places6.js"></script>
+<script src="deep-places7.js"></script>
+<script src="deep-places8.js"></script>
+<script src="deep-places9.js"></script>
+<script src="deep-places10.js"></script>
+<script src="deep-hole.js"></script>
+<script src="deep-cinema.js"></script>
+<script src="deep-ending.js"></script>
+<script src="deep-places11.js"></script>
+<script src="deep-places12.js"></script>
+<script src="deep-places13.js"></script>
+<script src="deep-places.js"></script>
+<script src="deep-letters.js"></script>
+<script src="deep-frieze.js"></script>
+<script src="deep-boss.js"></script>
+<script src="deep-world.js"></script>
+<script src="synth.js"></script>
+<script src="sound.js"></script>
+<script src="chisel.js"></script>
+<script src="codex.js"></script>
+<script src="deep-play.js"></script>
+</body>
+</html>

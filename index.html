@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Game Shelf</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Press+Start+2P&family=Luckiest+Guy&family=Pixelify+Sans:wght@500;700&family=UnifrakturCook:wght@700&family=Bungee&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Cormorant+Garamond:ital,wght@1,600&family=Lilita+One&family=Rye&family=VT323&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Game Shelf</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Press+Start+2P&family=Luckiest+Guy&family=Pixelify+Sans:wght@500;700&family=UnifrakturCook:wght@700&family=Bungee&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Cormorant+Garamond:ital,wght@1,600&family=Lilita+One&family=Quattrocento:wght@700&family=Rye&family=VT323&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"><style>
 :root{
   --room:#0c0b10; --room2:#15131c; --ink:#f1eef7; --dim:#a39fb3; --line:rgba(255,255,255,.1);
   --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
@@ -133,13 +133,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #ff
 .t-rust .screen{aspect-ratio:1/1;border-bottom:0;border-right:1px solid var(--frame)}
 .t-rust .title{color:#f4ece4;text-shadow:0 0 22px rgba(224,106,31,.55)}
 .t-rust .title small{font-family:var(--body);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+.t-marble{--bg:radial-gradient(120% 70% at 50% 118%,#ff5a1f 0%,#c3200f 26%,transparent 60%),linear-gradient(180deg,#f7f1ec 0%,#ead9d3 58%,#d9aea3 100%);--ink2:#33161a;--dim2:#5d3637;--acc:#b3180f;--accink:#fff4e6;--frame:rgba(150,92,40,.5);--tfont:"Quattrocento",Georgia,serif;--tsize:50px}
+.t-marble .title{color:#8f1710;font-weight:700;text-shadow:0 1px 0 #fff}
+.t-marble .keys kbd{background:#fffaf4;color:#33161a;border-color:#b98a4e}
+.t-marble .play{box-shadow:0 5px 0 #5c0b07}
+.t-marble .play:active{box-shadow:0 2px 0 #5c0b07}
 @media (max-width:720px){.t-rust{grid-template-columns:1fr}.t-rust .screen{border-right:0;border-bottom:1px solid var(--frame)}}
 @media (max-width:420px){.cart{--tsize:28px}.t-boss,.t-murm,.t-broad,.t-tower{--tsize:36px}.t-swap,.t-skill{--tsize:20px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div class="wrap"><header class="top"><span class="eyebrow">Free browser games · keyboard and mouse</span>
 <h1 class="marquee">Game Shelf</h1>
-<p class="lede">8 games, free to play right here, plus one music video. Pick one.</p>
-<nav class="jump"><a href="#boss-arcade">Boss Arcade</a><a href="#rust-on-the-porch">Rust on the Porch</a><a href="#strange-company">Strange Company</a><a href="#tower-of-babble">Tower of Babble</a><a href="#farmer-tank">Farmer Tank</a><a href="#swapshot">Swapshot</a><a href="#skill-issue">Skill Issue</a><a href="#recess-rumble">Recess Rumble</a><a href="#dot-city">Dot City</a></nav></header><main class="shelf"><article class="cart t-boss wide" id="boss-arcade">
+<p class="lede">9 games, free to play right here, plus one music video. Pick one.</p>
+<nav class="jump"><a href="#boss-arcade">Boss Arcade</a><a href="#rust-on-the-porch">Rust on the Porch</a><a href="#strange-company">Strange Company</a><a href="#tower-of-babble">Tower of Babble</a><a href="#farmer-tank">Farmer Tank</a><a href="#swapshot">Swapshot</a><a href="#skill-issue">Skill Issue</a><a href="#recess-rumble">Recess Rumble</a><a href="#marblefall">Marblefall</a><a href="#dot-city">Dot City</a></nav></header><main class="shelf"><article class="cart t-boss wide" id="boss-arcade">
 <a class="screen" href="boss-arcade/" aria-label="Play Boss Arcade"><img src="shots/boss-arcade.jpg" alt="Boss Arcade title screen" loading="lazy"><span class="genre">Bullet-hell boss rush</span></a>
 <div class="body">
 <h2 class="title">Boss Arcade</h2>
@@ -211,6 +216,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #ff
 <p class="note">Fireball, Zombie Tag, British Bulldog, Gauntlet and team Dodgeball, in the gym, on the field or through the whole school. Bots have personalities and secret squads. Endless mode brings a boss every third wave.</p>
 <div class="actions"><a class="play" href="recess-rumble/">Play ▸</a>
 </div></div></article>
+<article class="cart t-marble wide" id="marblefall">
+<a class="screen" href="marblefall/" aria-label="Play Marblefall"><img src="shots/marblefall.jpg" alt="White marble halls and giant statues over red lava, with a brass cannon firing orbs of light" loading="lazy"><span class="genre">Light-bending tower defense</span></a>
+<div class="body">
+<h2 class="title">Marblefall</h2>
+<p class="tag">Your cannons can only shoot straight. Bend their light with mirrors and glass until it hits every marble.</p>
+<ul class="keys"><li><kbd>Click</kbd>place, turn</li><li><kbd>Right click</kbd>sell</li><li><kbd>Drag</kbd>move the view</li><li><kbd>Right drag</kbd>turn the view</li><li><kbd>Wheel</kbd>zoom</li><li><kbd>I</kbd>index</li></ul>
+<p class="note">28 levels: most let you think for as long as you like, and five are live battles. Every wave breaks the layout that beat the last one. It's 3D, so it wants a computer.</p>
+<div class="actions"><a class="play" href="marblefall/">Play ▸</a>
+</div></div></article>
 <article class="cart t-dot" id="dot-city">
 <a class="screen" href="https://bestandgreatestusername.github.io/dot-city/" aria-label="Play Dot City"><img src="shots/dot-city.jpg" alt="Dot City title screen" loading="lazy"><span class="genre">City-building strategy</span></a>
 <div class="body">
@@ -219,4 +233,4 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #ff
 <ul class="keys"><li><kbd>Drag</kbd>move the map</li><li><kbd>Wheel</kbd>zoom</li><li><kbd>Z X C V</kbd>build tabs</li><li><kbd>Space</kbd>pause</li><li><kbd>1 2 3</kbd>speed</li><li><kbd>M</kbd>menu</li></ul>
 <p class="note">Six modes, including Conquest, Last Stand, Gold Rush and Apocalypse. Nine kinds of map and five difficulties, up to Nightmare.</p>
 <div class="actions"><a class="play" href="https://bestandgreatestusername.github.io/dot-city/">Play ▸</a>
-</div></div></article></main><footer><p>Everything is drawn and synthesized in code. Scores and saves stay in your own browser.</p></footer></div></body></html>
+</div></div></article></main><footer><p>Everything is drawn and synthesized in code, apart from the free statue scans and organ recordings in <a href="marblefall/credits.txt">Marblefall</a>. Scores and saves stay in your own browser.</p></footer></div></body></html>

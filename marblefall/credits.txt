@@ -1,0 +1,7 @@
+Free things used in Marblefall
+
+Organ, bells and drums: Versilian Community Sample Library (CC0)
+The orator and Minerva: Three D Scans by Oliver Laric (no copyright)
+Lion's head and bust: Poly Haven (CC0)
+Letters on the friezes: Optimer by MAGENTA Ltd (licence at the top of deep-letters.js)
+3D engine: three.js (MIT)

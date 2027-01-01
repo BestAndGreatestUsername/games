@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marblefall</title>
+<meta name="description" content="Bend cannon light with mirrors, lenses and glass to smash waves of marbles. 28 levels in marble halls over red lava.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Quattrocento:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chisel.css">
+<style>
+:root{color-scheme:light;--gold:#f0c06a}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0;overflow:hidden;background:#2a0708}
+body{color:var(--dark);font:19px/1.3 "Alegreya Sans","Gill Sans",Candara,sans-serif;-webkit-user-select:none;user-select:none}
+h1,h2{margin:0}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}a{color:inherit;text-decoration:none}
+:is(button,a):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#sky{position:fixed;inset:0;overflow:hidden}
+#sky i{position:absolute;inset:-2.500%;background:center 30%/cover;opacity:0;transition:opacity .45s ease;animation:drift 26s ease-in-out infinite alternate;will-change:transform,opacity}#sky i.on{opacity:1}
+@keyframes drift{from{transform:scale(1) translate(-.8%,0)}to{transform:scale(1.045) translate(.9%,-.7%)}}
+main{position:relative;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+header{display:flex;align-items:flex-start;gap:9px;padding:16px clamp(14px,2.400vw,40px) 0}header h1{padding:11px 26px 15px;font-size:clamp(25px,2.700vw,40px);--deep:7px}header :is(button,a){padding:11px 20px 13px;font:700 17px/1.1 var(--carve);color:var(--paint);--deep:4px}header button{margin-left:0}
+#now{align-self:end;justify-self:start;padding:0 clamp(10px,1.800vw,30px) clamp(24px,3.600vh,44px);display:grid;justify-items:start}
+#now .tablet{max-width:min(820px,94vw);min-width:min(470px,92vw);padding:22px calc(var(--wing) + 32px) 25px}
+#now h2{font-size:clamp(34px,4.900vw,76px);line-height:.98;text-wrap:balance}
+#now p{margin:11px 0 0;font-size:21px;line-height:1.25;max-width:30em}#now small{display:block;margin-top:4px;font-size:17px;color:var(--faint)}
+.go{display:inline-grid;place-items:center;margin:20px 0 0 64px;padding:4px 40px 7px;min-height:58px;font:700 25px/1 var(--carve);--deep:7px}
+/* a wall with a niche for every place */
+nav{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:clamp(8px,1.300vh,14px) clamp(7px,.9vw,16px);padding:26px clamp(20px,3.400vw,58px) clamp(12px,1.900vh,22px);align-items:start;background:linear-gradient(#fffdf8 0 2px,#fff0 3px 7px,#4a1f1a73 9px,#4a1f1a26 14px,#fff0 24px),linear-gradient(#fff0 70%,#6b2f2833),var(--stone) 30% 0/1300px;box-shadow:0 -7px 18px #1a020466}
+nav a{display:grid;gap:13px;text-align:center;outline:0}
+nav i{position:relative;display:block;height:clamp(54px,10.200vh,122px);border-radius:999px 999px 0 0;background:var(--p) 50% 40%/cover;box-shadow:0 0 0 2px #7b1a14,0 2px 0 2.500px #fffaf0;transition:transform .13s ease-out,box-shadow .13s ease-out}
+nav i::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 4px 9px 11px #1a0204d9,inset -1px -2px 5px #1a020466;transition:opacity .13s}
+nav b{font:700 clamp(12px,1.05vw,15.500px)/1.08 var(--carve);color:var(--paint);text-shadow:var(--cut)}
+nav a:is(:hover,:focus-visible,.at) i{transform:translateY(-5px);box-shadow:0 0 0 3px #f3c66f,0 0 0 4.500px #6b3a10,0 12px 9px 1px #3a120e80}nav a:is(:hover,:focus-visible,.at) i::before{opacity:.25}nav a.at b{color:#c8201a}nav a:focus-visible b{text-decoration:underline;text-underline-offset:4px}
+nav .kind{position:absolute;left:50%;bottom:-9px;margin-left:-14px}nav .kind b{display:none}nav .kind svg{width:28px;height:28px;padding:5px}
+#now .kind{margin:16px 0 0;font-size:23px}#key{display:flex;gap:26px;margin:0 auto;padding:11px 0 0;pointer-events:none}#key .kind{color:#fff3e2;text-shadow:0 1px 3px #1a0204,0 0 12px #1a0204;font-size:18px}#key .kind svg{width:28px;height:28px;padding:5px}@media(max-width:900px){#key{display:none}}
+nav a.won i::after{content:"";position:absolute;right:4px;bottom:5px;width:24px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24'%3E%3Cpath d='M5 1h16l4 5-2 13-7 4H9l-6-4L1 6z' fill='%23f0c06a' stroke='%236b3a10' stroke-width='1.500'/%3E%3Cpath d='M7.500 12.500l4 4 7-9' fill='none' stroke='%237b1a14' stroke-width='3'/%3E%3C/svg%3E")}
+[hidden]{display:none!important}
+@media(max-width:900px){nav{grid-template-columns:repeat(14,92px);overflow-x:auto;scrollbar-width:none}}
+@media(max-height:620px){#now h2{font-size:34px}nav i{height:52px}}
+@media(prefers-reduced-motion:reduce){#sky i{animation:none}#sky i,nav i{transition:none}}
+</style>
+</head>
+<body>
+<div id="sky"><i></i><i></i></div>
+<main>
+  <header><h1 class="stone carved">Marblefall</h1><div id="key"></div><button id="index" class="stone press">Index</button><a class="stone press" href="board.html">2D levels</a></header>
+  <section id="now"><div class="stone tablet"><div class="rim"></div><h2 class="carved"></h2><p></p><small></small><div class="which"></div></div><a class="go stone red press" href="bridge.html#first">Play</a></section>
+  <nav aria-label="Levels"></nav>
+</main>
+<script src="chisel.js"></script>
+<script src="codex.js"></script>
+<script>
+{
+  const LEVELS = [['first', 'First light', 'Use mirrors to bounce the light across the path.'], ['weave', 'The weave', 'Your first battle that doesn’t stop for you.'], ['spires', 'Twin spires', 'Your cannons are stuck on the wrong tower.'], ['hourglass', 'Hourglass', 'When the hourglass flips, the doors swap.'], ['glass', 'Stained glass', 'The windows change the colour of your light.'], ['sleepers', 'The sleepers', 'Don’t let your light touch the blue statues.'], ['vigil', 'One way out', 'Angels all the way round, and one gap for your light.'], ['bridge', 'The bridge', 'Hold them off for as long as the bridge stands.'], ['crumble', 'Don’t look down', 'Almost every tile is going to fall.'], ['beacon', 'Lighthouse', 'The cannon turns after every shot.'], ['rings', 'Stepping stones', 'Three heights, joined by portals.'], ['lamps', 'Lamplight', 'You can only hit marbles near a lit street lamp.'], ['floors', 'Upstairs, downstairs', 'One cannon, and enemies on the floors above and below it.'], ['tower', 'The climb', 'They’re climbing the stairs, and you’re at the top.'], ['palace', 'Hall of mirrors', 'Weak light bounces around in here. Strong light goes straight through the panes.'], ['breach', 'The breach', 'They’re pulling your wall down. Shoot through the holes they leave.'], ['foundry', 'The kiln', 'Small, fast cannons around a pit of fire.'], ['tide', 'High tide', 'The lava keeps rising, so you keep moving up the hill.'], ['harbour', 'Burning mirrors', 'Trap light in a ring of mirrors and it keeps building up.'], ['pinwheel', 'Pinwheel', 'The whole floor turns after every wave.'], ['halves', 'Day and night', 'Whatever you build on one side shows up on the other side too.'], ['pass', 'The pass', 'Light can’t get through the ram. Hit the ones hiding behind it.'], ['rampart', 'Behind the wall', 'Weak light can’t get out through the gates. Build it up behind the wall first.'], ['eclipse', 'Eclipse', 'The sun goes out halfway through.'], ['relay', 'Last tower standing', 'Pick where your cannons go, then shoot from tower to tower until they fall.'], ['giants', 'The giants', 'Light on the sun stone pulls the bridge up, and they have to walk round.'], ['eye', 'The open eye', 'Something huge is chained up over this one.'], ['last', 'Marblefall', 'The eye was holding the sky up. Now everything is falling, and your castle is next.']];
+  const LIVE = ['weave', 'bridge', 'tower', 'eclipse', 'last'], GLASS = ['spires', 'glass', 'vigil', 'crumble', 'rings', 'breach', 'floors', 'tide', 'pass', 'pinwheel', 'relay'], WAVES = { hourglass: 6, sleepers: 6, pass: 6, first: 5, foundry: 9, eye: 8 };
+  const kindOf = k => LIVE.includes(k) ? 'live' : GLASS.includes(k) ? 'glass' : 'pieces', howOf = k => kindOf(k) === 'live' ? `Marbles keep coming while you build. ${k === 'last' ? 30 : 20} lives.` : `${WAVES[k] || 7} waves. ${Chisel.KINDS[kindOf(k)].text}`;
+  let mem = {}; try { mem = JSON.parse(localStorage.getItem('slow-light') || '{}') || {}; } catch (e) { } const won = mem.deep || {};
+  const nav = document.querySelector('nav'), now = document.getElementById('now'), [slab, go] = now.children, [, h, p, how, type] = slab.children, sky = [...document.querySelectorAll('#sky i')], got = {}; let swung = -9999, thump = 0, at = -1, top = 0, timer = 0;
+  const load = k => got[k] || (got[k] = new Promise(r => { const i = new Image(); i.onload = i.onerror = () => r(); i.src = `img/v-${k}.jpg`; }));
+  function look(n) {
+    if (n === at) return; const first = at < 0; if (!first && performance.now() - swung > 260) { swung = performance.now(); const r = slab.getBoundingClientRect(), old = slab.cloneNode(true); Object.assign(old.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', margin: 0, maxWidth: 'none', zIndex: 3 }); document.body.append(old); Chisel.drop(old); Chisel.land(slab, { time: 330, delay: 60, tilt: 1.6 }); clearTimeout(thump); thump = setTimeout(() => { Chisel.grit(slab, 12, .7); Chisel.dust(slab, 5, .8); }, 390); } at = n; const [k, name, text] = LEVELS[n]; h.textContent = name; p.textContent = text; how.textContent = howOf(k); type.replaceChildren(Chisel.kind(kindOf(k))); go.href = 'bridge.html#' + k; go.textContent = won[k] ? 'Play again' : 'Play'; [...nav.children].forEach((a, i) => a.classList.toggle('at', i === n)); 
+    load(k).then(() => { if (at !== n) return; top ^= 1; sky[top].style.backgroundImage = `url(img/v-${k}.jpg)`; sky[top].classList.add('on'); sky[top ^ 1].classList.remove('on'); });
+  }
+  LEVELS.forEach(([k, name], n) => { const a = document.createElement('a'), i = document.createElement('i'), b = document.createElement('b'); a.href = 'bridge.html#' + k; i.style.setProperty('--p', `url(img/s-${k}.jpg)`); b.textContent = name; if (won[k]) { a.className = 'won'; a.title = 'Won'; } i.append(Chisel.kind(kindOf(k))); a.append(i, b); a.onpointerenter = () => { clearTimeout(timer); timer = setTimeout(() => look(n), 90); }; a.onfocus = () => look(n); nav.append(a); });
+  document.getElementById('key').append(...['pieces', 'glass', 'live'].map(k => Chisel.kind(k)));
+  const next = LEVELS.findIndex(([k]) => !won[k]); look(next < 0 ? LEVELS.length - 1 : next); nav.children[at].scrollIntoView({ block: 'nearest', inline: 'center' });
+  document.getElementById('index').onclick = () => Codex.open(); addEventListener('keydown', e => { if (Codex.isOpen) return; if (e.key === 'i') Codex.open(); if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); nav.children[(at + (e.key === 'ArrowRight' ? 1 : LEVELS.length - 1)) % LEVELS.length].focus(); } if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const n = at + (e.key === 'ArrowDown' ? 14 : -14); if (nav.children[n]) nav.children[n].focus(); } });
+  setTimeout(() => LEVELS.forEach(([k]) => load(k)), 1500);
+}
+</script>
+</body>
+</html>

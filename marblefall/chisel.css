@@ -1,0 +1,33 @@
+/* Everything you read or press is cut from the same stone as the halls: marble tablets with painted letters, red porphyry for the things you press. */
+:root{--stone:url(img/slab.jpg);--red-stone:url(img/slab-red.jpg);--paint:#8e1712;--dark:#3b1613;--faint:#7d5a52;--gilt:#ffd88e;--carve:Quattrocento,"Palatino Linotype",Palatino,serif;
+  --cut:0 -1px 1px #3c050388,0 1px 0 #fffdf8;--cut-big:-.010em -.018em .012em #3c0503,.012em .024em .010em #fffaf0;--gild:0 -1px 1px #1d0203,0 1px 0 #ff9a7a40;
+  /* a slab with a few knocks along its edges */
+  --chip:polygon(0 5px,5px 0,34% 0,calc(34% + 5px) 2px,calc(34% + 13px) 0,calc(100% - 9px) 0,100% 7px,100% 62%,calc(100% - 3px) calc(62% + 6px),100% calc(62% + 13px),100% calc(100% - 4px),calc(100% - 5px) 100%,71% 100%,calc(71% - 6px) calc(100% - 3px),calc(71% - 11px) 100%,8px 100%,0 calc(100% - 7px),0 41%,2px calc(41% - 5px),0 calc(41% - 11px));
+  /* the Roman tablet with its two handles */
+  --wing:44px;--ansa:polygon(var(--wing) 0,calc(100% - var(--wing)) 0,calc(100% - var(--wing)) calc(50% - 15px),calc(100% - 5px) calc(50% - 40px),100% calc(50% - 36px),100% calc(50% + 36px),calc(100% - 5px) calc(50% + 40px),calc(100% - var(--wing)) calc(50% + 15px),calc(100% - var(--wing)) calc(100% - 9px),calc(100% - var(--wing) - 10px) 100%,calc(62% + 9px) 100%,62% calc(100% - 4px),calc(62% - 9px) 100%,var(--wing) 100%,var(--wing) calc(50% + 15px),5px calc(50% + 40px),0 calc(50% + 36px),0 calc(50% - 36px),5px calc(50% - 40px),var(--wing) calc(50% - 15px))}
+
+/* one piece of stone: its face, and its thickness under it */
+.stone{position:relative;isolation:isolate;color:var(--dark);text-shadow:var(--cut);filter:drop-shadow(0 5px 7px #1a02047a);--deep:6px}
+.stone::before,.stone::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:var(--form,var(--chip));background:var(--stone) var(--at,30% 40%)/900px;box-shadow:inset 1.5px 2px 0 #fffefa,inset -2px -2px 0 #a08a80,inset 0 0 22px #a98a7c4d}
+.stone::after{z-index:-2;transform:translateY(var(--deep));background-color:#8a6d63;background-blend-mode:multiply;box-shadow:inset 0 -3px 0 #4d2f2a}
+.stone.red{color:var(--gilt);text-shadow:var(--gild)}.stone.red::before{background-image:var(--red-stone);background-size:420px;box-shadow:inset 1.5px 2px 0 #e98a72b3,inset -2px -2px 0 #2c0406,inset 0 0 16px #1f020480}.stone.red::after{background-image:var(--red-stone);background-color:#5a1a1a}
+
+/* things you press go down into the shadow under them */
+.press{transition:transform .07s ease-out;cursor:pointer}.press::after{transition:transform .07s ease-out}.press:hover::before{filter:brightness(1.07)}.press.red:hover::before{filter:brightness(1.28) saturate(1.1)}
+.press:active{transform:translateY(calc(var(--deep) - 1px))}.press:active::after{transform:translateY(1px)}
+
+/* the big tablet */
+.tablet{--form:var(--ansa);--deep:11px;padding:26px calc(var(--wing) + 34px) 30px;filter:drop-shadow(0 16px 18px #1a020494)}
+.tablet::before{background:radial-gradient(circle at 17px 50%,#fff3cf 0 1.5px,#d29a45 2px 5px,#5d3410 5.5px 7px,#0000 7.5px),radial-gradient(circle at calc(100% - 17px) 50%,#fff3cf 0 1.5px,#d29a45 2px 5px,#5d3410 5.5px 7px,#0000 7.5px),var(--stone) 20% 70%/1100px}
+.tablet>.rim{position:absolute;inset:10px calc(var(--wing) + 10px);pointer-events:none;border:2px solid #8e1712;box-shadow:0 1px 0 #fffaf0,inset 0 1px 0 #3c050366,inset 0 -1px 0 #fffaf0,inset 0 0 0 4px #0000,inset 0 0 0 5px #8e171266}
+.carved{font-family:var(--carve);font-weight:700;color:var(--paint);text-transform:uppercase;text-shadow:var(--cut-big);line-height:1;letter-spacing:.015em}
+
+/* the big words stand in the picture itself; this is for those who have them read out */
+#cap{position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.grit{position:absolute;left:0;top:0;width:var(--s);height:var(--s);background:#efe6dc;clip-path:polygon(12% 0,100% 22%,78% 100%,0 68%);box-shadow:none}.grit.d{background:#a58c82}.puff{position:absolute;border-radius:50%;background:radial-gradient(closest-side,#fff4e6b8,#f3dccb55 55%,#f3dccb00)}
+
+/* the kind of level: a round enamel seal and its name. Green for a counted set, blue for glass, red for real time */
+.kind{display:inline-flex;align-items:center;gap:10px;font:700 21px/1.1 var(--carve);color:var(--paint);text-shadow:var(--cut);white-space:nowrap}
+.kind svg{flex:none;width:38px;height:38px;padding:7px;border-radius:50%;fill:none;stroke:none;background:radial-gradient(circle at 36% 26%,#fff5,#fff0 46%),var(--k);box-shadow:0 0 0 2px #fff6e4,0 0 0 3.500px #6b3a10,0 3px 4px 2px #3a120e73,inset 0 2px 5px #0008}
+.kind.pieces{--k:#1f6a4a}.kind.glass{--k:#1c4f9c}.kind.live{--k:#b41a14}
+.kind .a{fill:#fff6e4}.kind .b{fill:#f0c06a}.kind .c{fill:none;stroke:#b41a14;stroke-width:2.800;stroke-linecap:round;stroke-linejoin:round}.kind.pieces .b{fill:#f0c06a}
